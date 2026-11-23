@@ -432,7 +432,6 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 /* ── カード操作(タイトルバーにカーソルを合わせると移動・削除ができる) ── */
 .widget-remove-btn{opacity:0;transition:opacity .15s;flex-shrink:0}
 .page-widget-head:hover .widget-remove-btn,.dock-widget-titlebar:hover .widget-remove-btn{opacity:1}
-@media(hover:none){ .widget-remove-btn{opacity:1} } /* ホバーできないタッチ端末では常に表示(以前はスマホで削除ボタンが一度も現れず、カードを外せなかった) */
 .dock-widget-titlebar{display:flex;align-items:center;gap:8px;cursor:grab;user-select:none;padding-bottom:4px}
 /* Music/Videoカードだけ他のカードと違い背景を持たないため、ここだけ他のカードと同じ色(var(--panel)/var(--border))をヘッダーに適用 */
 #widgetRoot_player .dock-widget-titlebar{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
@@ -1090,55 +1089,6 @@ const LS = {
 
 function b64Enc(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64Dec(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return decodeURIComponent(escape(atob(s))); }
-// HTMLに差し込む文字列のエスケープ(読み込み時に動く描画処理でも使えるよう、メインスクリプトの前半に置く)
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-// ── 同期データの検査 ──
-// 共有URLで受け取ったデータは信頼できない。以前は検査せず保存していたため、細工したリンクを開くだけで
-// 再生リストが書き換わり、タイトルやIDがHTML・クリック時のコードとしてそのまま使われてしまっていた。
-// 形式と文字種を検査し、想定外のものは捨ててから保存する。
-const SYNC_ID_RE=/^[A-Za-z0-9_-]{1,80}$/;
-function sanitizePlaylistData(arr){
-  if(!Array.isArray(arr)) return [];
-  const out=[];
-  for(const v of arr){
-    if(out.length>=300) break;
-    if(!v || typeof v!=='object' || typeof v.id!=='string' || !SYNC_ID_RE.test(v.id)) continue;
-    const e={id:v.id, title:String(v.title==null?'':v.title).slice(0,200), type:v.type==='playlist'?'playlist':'video'};
-    if(typeof v.listId==='string' && SYNC_ID_RE.test(v.listId)) e.listId=v.listId;
-    else if(e.type==='playlist') continue; // プレイリスト型はlistIdが必須
-    out.push(e);
-  }
-  return out;
-}
-function sanitizeTodosData(arr){
-  if(!Array.isArray(arr)) return [];
-  return arr.filter(t=>t && typeof t==='object' && typeof t.text==='string').slice(0,300).map(t=>({
-    text:t.text.slice(0,500), done:!!t.done, color:/^#[0-9a-fA-F]{3,8}$/.test(t.color||'')?t.color:'#ffffff'
-  }));
-}
-function sanitizeSyncPayload(d){
-  const out={};
-  if(!d || typeof d!=='object') return out;
-  if(typeof d.note==='string') out.note=d.note.slice(0,100000);
-  if(Array.isArray(d.todos)) out.todos=sanitizeTodosData(d.todos);
-  if(Array.isArray(d.playlist)) out.playlist=sanitizePlaylistData(d.playlist);
-  // テーマは画面にある色の選択肢に存在するものだけ受け付ける(存在しない値だと配色が壊れたままになる)
-  const keys=Array.prototype.map.call(document.querySelectorAll('.theme-dot'), x=>x.dataset.theme);
-  if(typeof d.theme_color==='string' && keys.indexOf(d.theme_color)>=0) out.theme_color=d.theme_color;
-  if(d.theme_light==='0' || d.theme_light==='1') out.theme_light=d.theme_light;
-  return out;
-}
-function applySyncPayload(d){
-  const c=sanitizeSyncPayload(d);
-  if(c.note!==undefined) LS.set('roku_note', c.note);
-  if(c.todos)    LS.set('roku_todos',    JSON.stringify(c.todos));
-  if(c.playlist) LS.set('roku_playlist', JSON.stringify(c.playlist));
-  if(c.theme_color) LS.set('roku_theme_color', c.theme_color);
-  if(c.theme_light) LS.set('roku_theme_light', c.theme_light);
-  return c;
-}
-
 // ════════════════════════════════════════════════════════════════
 // URL syncパラメータがあれば先にlocalStorageへ書き込む（リロード不要）
 (function(){
@@ -1146,9 +1096,12 @@ function applySyncPayload(d){
   if(!p) return;
   try {
     const d = JSON.parse(b64Dec(p));
-    if(d && d.v===1){
-      // リンクを開いただけで保存済みのデータが勝手に書き換わらないよう、必ず確認する
-      if(confirm('共有URLから同期データを読み込みます。\n現在の再生リスト・テーマ設定が置き換えられます。続けますか？')) applySyncPayload(d);
+    if(d.v===1){
+      if(d.note!==undefined) LS.set('roku_note', d.note);
+      if(d.todos)    LS.set('roku_todos',    JSON.stringify(d.todos));
+      if(d.playlist) LS.set('roku_playlist', JSON.stringify(d.playlist));
+      if(d.theme_color) LS.set('roku_theme_color', d.theme_color);
+      if(d.theme_light) LS.set('roku_theme_light', d.theme_light);
       history.replaceState({}, '', location.pathname);
       // location.reload() は使わず、後続の初期化コードが新しい値を読む
     }
@@ -1265,7 +1218,6 @@ function pomoStart(){
       pomoMoveNextPhase(true,true);
     } else pomoUpdDisp();
   },500);
-  updateDocTitle();
 }
 function pomoMoveNextPhase(snd=true, wasRunning=false){
   if(snd) playAlarm();
@@ -1295,24 +1247,13 @@ function pomoForcePhase(p){
   pomoUpdDisp(); pomoUpdateIcons(false);
 }
 function pomoSkip(){ if(config.timeSync) return; if(pomoTimerId){clearInterval(pomoTimerId);pomoTimerId=null;} pomoMoveNextPhase(false); }
-// ── タブのタイトル ──
-// 動いているタイマーがある時だけ時間を表示し、何も動いていなければサイト名(RokuDoro)にする。
-// 以前は各タイマーの表示更新のたびにタイトルを書き換えていたため、停止中でも「00:00.00 - SW」などが出ていた。
-// ポモドーロ(時刻同期モード中も含む)→ストップウォッチの順に優先する。通常タイマーは従来どおりタイトルに出さない。
-let _pomoTitle='', _swTitle='';
-function updateDocTitle(){
-  let t='RokuDoro';
-  if((pomoTimerId!==null || config.timeSync) && _pomoTitle) t=_pomoTitle;
-  else if(swTimerId!==null && _swTitle) t=_swTitle;
-  if(document.title!==t) document.title=t;
-}
 function pomoUpdDisp(){
   const m=Math.floor(Math.max(0,pomoTimeLeft)/60), s=Math.max(0,pomoTimeLeft)%60;
   const ts=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   const dispEl=document.getElementById('pomoDisp'); if(dispEl) dispEl.innerText=ts;
   const statusEl=document.getElementById('pomoStatusTag'); if(statusEl) statusEl.innerText=pomoState.toUpperCase();
   const setEl=document.getElementById('pomoSetLabel'); if(setEl) setEl.innerText=`SET ${pomoCurrentSet} / ${config.maxSets}`;
-  _pomoTitle=`${ts} - RokuDoro`; updateDocTitle();
+  document.title=`${ts} - RokuDoro`;
   pomoUpdateIcons(pomoTimerId!==null);
 }
 function pomoUpdateIcons(run){
@@ -1328,7 +1269,6 @@ function pomoUpdateIcons(run){
   if(resetBtn) resetBtn.disabled=sync;
   if(startBtn) startBtn.disabled=sync;
   if(skipBtn) skipBtn.disabled=sync;
-  updateDocTitle();
 }
 
 // ── 通常タイマー(Timer) ──
@@ -1443,7 +1383,6 @@ function swStart(){
     swTime=swStartLeft+e;
     swUpdDisp();
   },100);
-  updateDocTitle();
 }
 function swReset(){
   if(swTimerId){ clearInterval(swTimerId); swTimerId=null; }
@@ -1470,14 +1409,13 @@ function swUpdDisp(){
   const m=Math.floor(swTime/600), s=Math.floor((swTime%600)/10), ms=swTime%10;
   const ts=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${ms}0`;
   const d=document.getElementById('swDisp'); if(d) d.innerText=ts;
-  _swTitle=`${ts} - SW`; updateDocTitle();
+  document.title=`${ts} - SW`;
 }
 function swUpdateIcons(run){
   const play=document.getElementById('swPlayIcon'), pause=document.getElementById('swPauseIcon');
   if(play) play.style.display=run?'none':'block';
   if(pause) pause.style.display=run?'block':'none';
   const lb=document.getElementById('swLapBtn'); if(lb) lb.disabled=!run||swLaps.length>=3;
-  updateDocTitle();
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -1727,22 +1665,11 @@ function renderPlaylist(){
     const div    = document.createElement('div');
     div.className = 'list-item' + (active ? ' active' : '');
     div.draggable = true;
-    // タイトル・IDは共有URLやYouTube由来で信頼できないため、HTML文字列に差し込まず、要素と文字として組み立てる
-    const txt=document.createElement('span');
-    txt.className='item-text';
-    txt.onclick=()=>playYouTube(vid.id);
-    if(isPl){
-      const badge=document.createElement('span');
-      badge.style.cssText=`font-size:9px;background:${active?'rgba(0,0,0,.25)':'#333'};color:${active?'inherit':'#aaa'};border-radius:4px;padding:1px 5px;margin-right:4px;flex-shrink:0;`;
-      badge.textContent='PL';
-      txt.appendChild(badge);
-    }
-    txt.appendChild(document.createTextNode(vid.title||vid.id));
-    const del=document.createElement('div');
-    del.style.cssText='color:#444;font-size:16px;cursor:pointer;flex-shrink:0;';
-    del.textContent='×';
-    del.onclick=()=>removeVideo(i);
-    div.appendChild(txt); div.appendChild(del);
+    div.innerHTML = `
+      <span class="item-text" onclick="playYouTube('${vid.id}')">
+        ${isPl ? `<span style="font-size:9px;background:${active?'rgba(0,0,0,.25)':'#333'};color:${active?'inherit':'#aaa'};border-radius:4px;padding:1px 5px;margin-right:4px;flex-shrink:0;">PL</span>` : ''}${vid.title||vid.id}
+      </span>
+      <div style="color:#444;font-size:16px;cursor:pointer;flex-shrink:0;" onclick="removeVideo(${i})">×</div>`;
     div.addEventListener('dragstart', e=>{e.dataTransfer.setData('vidx',i);div.classList.add('dragging');});
     div.addEventListener('dragend', ()=>div.classList.remove('dragging'));
     div.addEventListener('dragover', e=>e.preventDefault());
@@ -1897,7 +1824,7 @@ async function fetchPlItems(pl){
     ytPlCache[pl.listId]=items;
     renderPlItems(items);
   } catch(err){
-    cont.innerHTML=`<div style="color:var(--text-dim);font-size:11px;padding:8px 0;line-height:1.8;">取得失敗<br><span style="color:#555;font-size:10px;">${escapeHtml(err.message)}</span></div>`;
+    cont.innerHTML=`<div style="color:var(--text-dim);font-size:11px;padding:8px 0;line-height:1.8;">取得失敗<br><span style="color:#555;font-size:10px;">${err.message}</span></div>`;
   }
 }
 
@@ -1911,7 +1838,7 @@ function renderPlItems(items){
   items.forEach((item)=>{
     const div=document.createElement('div');
     div.className='list-item'+(item.id===curVidId?' active':'');
-    const t=document.createElement('span'); t.className='item-text'; t.style.fontSize='11px'; t.textContent=item.title; div.appendChild(t);
+    div.innerHTML=`<span class="item-text" style="font-size:11px;">${item.title}</span>`;
     div.onclick=()=>{
       // 動画IDで直接再生（インデックス不一致を回避）
       try{
@@ -2037,13 +1964,9 @@ function renderAmbientUI(){
     const canDel=isYt||isLF;
     const d=document.createElement('div'); d.className='ambient-item'+(amb.playing?' active':'');
     d.innerHTML=`<div style="color:var(--text-dim);display:flex;align-items:center;width:24px;justify-content:center;">${icon}</div>
-      <div class="ambient-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">${playI}</svg></div>
-      <input type="range" min="0" max="100" value="${Number(amb.vol)||0}" style="flex:1">
-      ${canDel?`<button class="ambient-del-btn">✕</button><div class="ambient-name">${escapeHtml(amb.name||'')}</div>`:''}`;
-    // IDや名前を、HTMLやクリック時のコードの文字列として埋め込まない(名前に " や < を含むファイル名などでも壊れない)
-    d.querySelector('.ambient-icon').onclick=()=>toggleAmbPlay(amb.id);
-    d.querySelector('input[type=range]').oninput=function(){ updateAmbVol(amb.id,this.value); };
-    const ambDel=d.querySelector('.ambient-del-btn'); if(ambDel) ambDel.onclick=()=>deleteAmb(amb.id);
+      <div class="ambient-icon" onclick="toggleAmbPlay('${amb.id}')"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">${playI}</svg></div>
+      <input type="range" min="0" max="100" value="${amb.vol}" style="flex:1" oninput="updateAmbVol('${amb.id}',this.value)">
+      ${canDel?`<button class="ambient-del-btn" onclick="deleteAmb('${amb.id}')">✕</button><div class="ambient-name">${amb.name||''}</div>`:''}`;
     cont.appendChild(d);
   });
 }
@@ -2286,12 +2209,9 @@ function renderSearchSiteList(){
     item.draggable=true;
     item.innerHTML=`
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" width="12" height="12" style="flex-shrink:0;opacity:.5;"><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-      <div class="search-site-favicon"><img src="${escapeHtml(fav)}" alt="${escapeHtml(s.name)}"></div>
-      <div class="search-site-info"><div class="search-site-name">${escapeHtml(s.name)}</div><div class="search-site-url">${escapeHtml(s.url)}</div></div>
-      ${searchSites.length>1?`<button class="search-site-del">✕</button>`:''}`;
-    const favImg=item.querySelector('.search-site-favicon img');
-    favImg.onerror=function(){ const sp=document.createElement('span'); sp.style.cssText='font-size:10px;color:#777;'; sp.textContent=String(s.name).substring(0,2).toUpperCase(); const par=this.parentNode; par.innerHTML=''; par.appendChild(sp); };
-    const siteDel=item.querySelector('.search-site-del'); if(siteDel) siteDel.onclick=()=>removeSearchSite(s.id);
+      <div class="search-site-favicon"><img src="${fav}" alt="${s.name}" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\\'font-size:10px;color:#777;\\'>${s.name.substring(0,2).toUpperCase()}</span>'"></div>
+      <div class="search-site-info"><div class="search-site-name">${s.name}</div><div class="search-site-url">${s.url}</div></div>
+      ${searchSites.length>1?`<button class="search-site-del" onclick="removeSearchSite('${s.id}')">✕</button>`:''}`;
     item.addEventListener('dragstart',e=>{ e.dataTransfer.setData('ssite',s.id); item.style.opacity='.4'; });
     item.addEventListener('dragend',()=>item.style.opacity='1');
     item.addEventListener('dragover',e=>{ e.preventDefault(); item.style.background='#1e1e1e'; });
@@ -3012,8 +2932,6 @@ function renderReminderList(){
     cont.appendChild(el);
   });
 }
-// 開きっぱなしでも、時間が過ぎたリマインダーが「期限切れ」の表示になるよう、1分ごとに描画し直す
-setInterval(()=>{ if(getReminders().length) renderReminderList(); }, 60*1000);
 
 // ── テキストのその場編集(ToDo・Routine共通) ──
 // ダブルクリック(スマホはダブルタップ)で編集、Enterまたは枠の外をクリックで保存、Escで取り消し。
@@ -3275,17 +3193,8 @@ function generateSyncQR(){
   _syncUrl=location.href.split('?')[0]+'?sync='+b64Enc(JSON.stringify(data));
   const box=document.getElementById('syncQrBox'), can=document.getElementById('syncQrCanvas');
   can.innerHTML=''; box.style.display='block';
-  try{
-    if(typeof QRCode==='undefined') throw new Error('QRライブラリ未読込');
-    new QRCode(can,{text:_syncUrl,width:180,height:180,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
-  }catch(e){
-    // データが大きすぎてQRにできない場合や、ライブラリを読み込めなかった場合は、URLのコピーで共有してもらう
-    can.innerHTML='';
-    const msg=document.createElement('div');
-    msg.style.cssText='font-size:10px;color:#333;max-width:220px;padding:4px;line-height:1.6;';
-    msg.textContent='データが大きいためQRコードにできません。下の「Copy URL」で共有してください。';
-    can.appendChild(msg);
-  }
+  if(typeof QRCode!=='undefined') new QRCode(can,{text:_syncUrl,width:180,height:180,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
+  else can.innerHTML=`<div style="font-size:9px;color:#333;word-break:break-all;max-width:180px;padding:4px;">${_syncUrl}</div>`;
 }
 function copySyncUrl(){
   if(!_syncUrl) return;
@@ -3297,10 +3206,14 @@ function loadSyncUrl(){
     const ps=inp.includes('?sync=')?inp.split('?sync=')[1].split('&')[0]:inp;
     const d=JSON.parse(b64Dec(ps)); if(d.v!==1)throw new Error('Invalid version');
     if(confirm('現在のデータを上書きして同期しますか？\n※メモ・ToDo・プレイリストが置き換えられます')){
-      const clean=applySyncPayload(d);
+      if(d.note!==undefined)LS.set('roku_note',d.note);
+      if(d.todos)LS.set('roku_todos',JSON.stringify(d.todos));
+      if(d.playlist)LS.set('roku_playlist',JSON.stringify(d.playlist));
+      if(d.theme_color)LS.set('roku_theme_color',d.theme_color);
+      if(d.theme_light)LS.set('roku_theme_light',d.theme_light);
       // リロードせずその場で反映
       const note=document.getElementById('noteArea');
-      if(note) note.value=clean.note||'';
+      if(note) note.value=d.note||'';
       todos=JSON.parse(LS.get('roku_todos')||'[]'); renderTodos();
       playlist=JSON.parse(LS.get('roku_playlist')||'[]').map(v=>({...v,type:v.type||(v.listId?'playlist':'video')}));
       savePlaylist(); renderPlaylist();
@@ -3422,6 +3335,7 @@ initUI();
 // ════════════════════════════════════════════════════════════════
 // PAGES（複数ページ / ウィジェット化 基盤）
 // ════════════════════════════════════════════════════════════════
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // ── ウィジェットカタログ ──
 // singleton:true のものはアプリ全体でインスタンスが1つだけ(実DOMノードをページ間で移動させる＝再生/カウントは途切れない)
