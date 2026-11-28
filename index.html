@@ -432,6 +432,7 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 /* ── カード操作(タイトルバーにカーソルを合わせると移動・削除ができる) ── */
 .widget-remove-btn{opacity:0;transition:opacity .15s;flex-shrink:0}
 .page-widget-head:hover .widget-remove-btn,.dock-widget-titlebar:hover .widget-remove-btn{opacity:1}
+@media(hover:none){ .widget-remove-btn{opacity:1} } /* ホバーできないタッチ端末では常に表示(以前はスマホで削除ボタンが一度も現れず、カードを外せなかった) */
 .dock-widget-titlebar{display:flex;align-items:center;gap:8px;cursor:grab;user-select:none;padding-bottom:4px}
 /* Music/Videoカードだけ他のカードと違い背景を持たないため、ここだけ他のカードと同じ色(var(--panel)/var(--border))をヘッダーに適用 */
 #widgetRoot_player .dock-widget-titlebar{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
@@ -947,6 +948,16 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
     <div class="setting-item"><div class="setting-header"><span class="setting-label-text">🔊 Alarm Volume</span><span id="alarmVolVal" class="setting-value-text pixel-font">50%</span></div><input type="range" id="alarmVolSlider" min="0" max="100" value="50"></div>
     <div class="setting-item"><span class="setting-label-text">🎵 Alarm Sound</span><details><summary id="currentAlarmName">Sound 01</summary><div id="alarmOptions"></div><div id="alarmLocalOptions"></div><input type="file" id="alarmLocalFileInput" accept="audio/*" style="display:none;"><div id="alarmLocalMsg" class="search-hint" style="margin-top:6px;"></div></details></div>
     <div class="setting-item compact">
+      <div style="margin-bottom:8px;"><span class="setting-label-text">💾 Backup</span></div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-phase" style="flex:1;padding:8px 6px;" onclick="exportBackup()">書き出し</button>
+        <button class="btn-phase" style="flex:1;padding:8px 6px;" onclick="document.getElementById('backupFileInput').click()">読み込み</button>
+      </div>
+      <input type="file" id="backupFileInput" accept="application/json,.json" style="display:none;">
+      <div id="backupMsg" class="search-hint" style="margin-top:6px;min-height:14px;color:var(--text-main);"></div>
+      <div class="search-hint" style="margin-top:4px;color:var(--text-main);">設定・カードの内容をファイルに保存します。別のURL(GitHub Pagesなど)へ引っ越す時や、念のための控えに使えます。ブラウザのデータはURLごとに別なので、URLが変わると設定は引き継がれません。ローカルから追加したアラーム音は含まれません。</div>
+    </div>
+    <div class="setting-item compact">
       <div style="margin-bottom:8px;"><span class="setting-label-text">📄 ページ一覧</span></div>
       <div id="pageManageList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
@@ -1079,7 +1090,7 @@ const LS = {
   },
   set(key, value) {
     try { localStorage.setItem(key, value); return true; }
-    catch(e) { console.warn('localStorage.setItem failed:', key, e); return false; }
+    catch(e) { console.warn('localStorage.setItem failed:', key, e); reportStorageFailure(e); return false; }
   },
   remove(key) {
     try { localStorage.removeItem(key); return true; }
@@ -1089,6 +1100,171 @@ const LS = {
 
 function b64Enc(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64Dec(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return decodeURIComponent(escape(atob(s))); }
+// ── 保存できない時の警告 ──
+// 保存に失敗しても、以前は何も表示されず既定値のまま動き続けるため、再読み込みで「設定が全部消えた」ように見えていた。
+// 原因(容量不足・保存が禁止された環境)を画面に出す。
+const MSG_STORAGE_QUOTA='データを保存できませんでした(ブラウザの保存容量がいっぱいの可能性があります)。大きな壁紙画像を減らすか、設定の「Backup」で書き出してから整理してください。このままだと、再読み込みで変更が元に戻ります。';
+const MSG_STORAGE_BLOCKED='このページではブラウザへのデータ保存が使えません(他のサイトへの埋め込み表示・プライベートモード・ブラウザの設定などが原因のことがあります)。設定は閉じると元に戻ります。通常のウィンドウで、このページのURLを直接開き直してください。';
+let _storageWarned=false;
+function showStorageWarning(msg){
+  if(_storageWarned || !document.body) return;
+  _storageWarned=true;
+  const el=document.createElement('div');
+  el.id='storageWarning'; el.setAttribute('role','alert');
+  el.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:var(--panel);color:var(--text-main);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:11px;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:10px;align-items:flex-start;';
+  const t=document.createElement('div'); t.style.flex='1'; t.textContent=msg;
+  const b=document.createElement('button'); b.className='btn-phase'; b.textContent='閉じる'; b.onclick=()=>el.remove();
+  el.appendChild(t); el.appendChild(b); document.body.appendChild(el);
+}
+function reportStorageFailure(e){
+  const quota=e && (e.name==='QuotaExceededError' || e.name==='NS_ERROR_DOM_QUOTA_REACHED' || e.code===22 || e.code===1014);
+  showStorageWarning(quota ? MSG_STORAGE_QUOTA : MSG_STORAGE_BLOCKED);
+}
+function checkStorageHealth(){
+  try{
+    const k='roku__probe';
+    localStorage.setItem(k,'1');
+    const ok=localStorage.getItem(k)==='1';
+    localStorage.removeItem(k);
+    if(!ok) throw new Error('read-back');
+    return true;
+  }catch(e){ reportStorageFailure(e); return false; }
+}
+
+// HTMLに差し込む文字列のエスケープ(読み込み時に動く描画処理でも使えるよう、メインスクリプトの前半に置く)
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ── 同期データの検査 ──
+// 共有URLで受け取ったデータは信頼できない。以前は検査せず保存していたため、細工したリンクを開くだけで
+// 再生リストが書き換わり、タイトルやIDがHTML・クリック時のコードとしてそのまま使われてしまっていた。
+// 形式と文字種を検査し、想定外のものは捨ててから保存する。
+const SYNC_ID_RE=/^[A-Za-z0-9_-]{1,80}$/;
+function sanitizePlaylistData(arr){
+  if(!Array.isArray(arr)) return [];
+  const out=[];
+  for(const v of arr){
+    if(out.length>=300) break;
+    if(!v || typeof v!=='object' || typeof v.id!=='string' || !SYNC_ID_RE.test(v.id)) continue;
+    const e={id:v.id, title:String(v.title==null?'':v.title).slice(0,200), type:v.type==='playlist'?'playlist':'video'};
+    if(typeof v.listId==='string' && SYNC_ID_RE.test(v.listId)) e.listId=v.listId;
+    else if(e.type==='playlist') continue; // プレイリスト型はlistIdが必須
+    out.push(e);
+  }
+  return out;
+}
+function sanitizeTodosData(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(t=>t && typeof t==='object' && typeof t.text==='string').slice(0,300).map(t=>({
+    text:t.text.slice(0,500), done:!!t.done, color:/^#[0-9a-fA-F]{3,8}$/.test(t.color||'')?t.color:'#ffffff'
+  }));
+}
+function sanitizeSyncPayload(d){
+  const out={};
+  if(!d || typeof d!=='object') return out;
+  if(typeof d.note==='string') out.note=d.note.slice(0,100000);
+  if(Array.isArray(d.todos)) out.todos=sanitizeTodosData(d.todos);
+  if(Array.isArray(d.playlist)) out.playlist=sanitizePlaylistData(d.playlist);
+  // テーマは画面にある色の選択肢に存在するものだけ受け付ける(存在しない値だと配色が壊れたままになる)
+  const keys=Array.prototype.map.call(document.querySelectorAll('.theme-dot'), x=>x.dataset.theme);
+  if(typeof d.theme_color==='string' && keys.indexOf(d.theme_color)>=0) out.theme_color=d.theme_color;
+  if(d.theme_light==='0' || d.theme_light==='1') out.theme_light=d.theme_light;
+  return out;
+}
+function applySyncPayload(d){
+  const c=sanitizeSyncPayload(d);
+  if(c.note!==undefined) LS.set('roku_note', c.note);
+  if(c.todos)    LS.set('roku_todos',    JSON.stringify(c.todos));
+  if(c.playlist) LS.set('roku_playlist', JSON.stringify(c.playlist));
+  if(c.theme_color) LS.set('roku_theme_color', c.theme_color);
+  if(c.theme_light) LS.set('roku_theme_light', c.theme_light);
+  return c;
+}
+
+// ── バックアップ(書き出し/読み込み) ──
+// ブラウザの保存データはURL(オリジン)ごとに別なので、ローカル・Netlify・GitHub Pagesなどの間では引き継がれない。
+// 全ての設定とカードの内容を1つのファイルに書き出し、別のURLで読み込めるようにする。
+const BACKUP_APP='RokuDoro';
+const BACKUP_MAX_CHARS=4500000; // localStorageの上限(約5MB)に収まる範囲
+function listRokuKeys(){ try{ return Object.keys(localStorage).filter(k=>k.indexOf('roku')===0); }catch(e){ return []; } }
+function backupMsg(t){ const el=document.getElementById('backupMsg'); if(el) el.textContent=t||''; }
+function buildBackupJson(){
+  const data={};
+  listRokuKeys().forEach(k=>{
+    if(k.indexOf('roku_weather_cache_')===0) return; // 取り直せるキャッシュは含めない
+    const v=LS.get(k); if(v!==null) data[k]=v;
+  });
+  return JSON.stringify({app:BACKUP_APP, version:1, exportedAt:new Date().toISOString(), data}, null, 1);
+}
+function exportBackup(){
+  const json=buildBackupJson();
+  const n=Object.keys(JSON.parse(json).data).length;
+  const d=new Date(), pad=x=>String(x).padStart(2,'0');
+  const name='rokudoro-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
+  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  backupMsg('✓ '+n+'項目を書き出しました('+name+')');
+}
+// 読み込むファイルの中身を検査する(想定外のキー・形式・大きさのものは捨てる)
+function sanitizeBackupData(obj){
+  const out={}; let total=0;
+  const themeKeys=Array.prototype.map.call(document.querySelectorAll('.theme-dot'), x=>x.dataset.theme);
+  for(const k of Object.keys(obj)){
+    if(k.indexOf('roku')!==0 || typeof obj[k]!=='string') continue;
+    let v=obj[k];
+    try{
+      if(k==='roku_playlist') v=JSON.stringify(sanitizePlaylistData(JSON.parse(v)));
+      else if(k==='roku_todos') v=JSON.stringify(sanitizeTodosData(JSON.parse(v)));
+      else if(k==='roku_theme_color'){ if(themeKeys.indexOf(v)<0) continue; }
+      else if(k==='roku_theme_light'){ if(v!=='0' && v!=='1') continue; }
+      else if(k===STORAGE_KEY){ const c=JSON.parse(v); if(!c || typeof c!=='object' || Array.isArray(c)) continue; }
+    }catch(e){ continue; }
+    total+=k.length+v.length;
+    if(total>BACKUP_MAX_CHARS) return null;
+    out[k]=v;
+  }
+  return out;
+}
+function importBackupText(text){
+  let obj;
+  try{ obj=JSON.parse(text); }catch(e){ backupMsg('ファイルを読み取れませんでした(RokuDoroのバックアップではありません)'); return false; }
+  if(!obj || obj.app!==BACKUP_APP || !obj.data || typeof obj.data!=='object'){ backupMsg('RokuDoroのバックアップファイルではありません'); return false; }
+  const clean=sanitizeBackupData(obj.data);
+  if(clean===null){ backupMsg('データが大きすぎて読み込めません'); return false; }
+  const keys=Object.keys(clean);
+  if(!keys.length){ backupMsg('読み込める項目がありませんでした'); return false; }
+  if(!confirm('バックアップ('+keys.length+'項目)を読み込みます。\n現在の設定・カードの内容は置き換えられます。続けますか？')){ backupMsg('キャンセルしました'); return false; }
+  // 失敗した時に元へ戻せるよう、いまの内容を控えてから置き換える
+  const old={}; listRokuKeys().forEach(k=>{ old[k]=LS.get(k); });
+  Object.keys(old).forEach(k=>LS.remove(k));
+  let ok=true;
+  for(const k of keys){ if(!LS.set(k, clean[k])){ ok=false; break; } }
+  if(!ok){
+    listRokuKeys().forEach(k=>LS.remove(k));
+    Object.keys(old).forEach(k=>{ if(old[k]!==null) LS.set(k, old[k]); });
+    backupMsg('保存できませんでした(ブラウザの保存容量が足りない可能性があります)。元の状態に戻しました');
+    return false;
+  }
+  backupMsg('✓ '+keys.length+'項目を読み込みました。画面を更新します…');
+  setTimeout(()=>{ try{ location.reload(); }catch(e){} }, 600);
+  return true;
+}
+function initBackupUi(){
+  const inp=document.getElementById('backupFileInput');
+  if(!inp) return;
+  inp.onchange=e=>{
+    const f=e.target.files[0];
+    e.target.value='';
+    if(!f) return;
+    if(f.size>6000000){ backupMsg('ファイルが大きすぎます'); return; }
+    const r=new FileReader();
+    r.onload=()=>importBackupText(String(r.result));
+    r.onerror=()=>backupMsg('ファイルを読み取れませんでした');
+    r.readAsText(f);
+  };
+}
+
 // ════════════════════════════════════════════════════════════════
 // URL syncパラメータがあれば先にlocalStorageへ書き込む（リロード不要）
 (function(){
@@ -1096,12 +1272,9 @@ function b64Dec(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+
   if(!p) return;
   try {
     const d = JSON.parse(b64Dec(p));
-    if(d.v===1){
-      if(d.note!==undefined) LS.set('roku_note', d.note);
-      if(d.todos)    LS.set('roku_todos',    JSON.stringify(d.todos));
-      if(d.playlist) LS.set('roku_playlist', JSON.stringify(d.playlist));
-      if(d.theme_color) LS.set('roku_theme_color', d.theme_color);
-      if(d.theme_light) LS.set('roku_theme_light', d.theme_light);
+    if(d && d.v===1){
+      // リンクを開いただけで保存済みのデータが勝手に書き換わらないよう、必ず確認する
+      if(confirm('共有URLから同期データを読み込みます。\n現在の再生リスト・テーマ設定が置き換えられます。続けますか？')) applySyncPayload(d);
       history.replaceState({}, '', location.pathname);
       // location.reload() は使わず、後続の初期化コードが新しい値を読む
     }
@@ -1126,7 +1299,14 @@ let config = {
   alarmLocalId: savedConfig.alarmLocalId||null   // 選択中のローカル音ID(システム音を選んでいる時はnull)
 };
 
-function saveToStorage(){ LS.set(STORAGE_KEY, JSON.stringify(config)); }
+function saveToStorage(){
+  if(LS.set(STORAGE_KEY, JSON.stringify(config))) return;
+  // 容量不足などで保存できなかった場合、壁紙の画像データ(大きい)を外して再保存し、他の設定だけでも残す
+  if(config.customWallpapers && config.customWallpapers.length){
+    const slim=Object.assign({}, config, {customWallpapers:[]});
+    if(LS.set(STORAGE_KEY, JSON.stringify(slim))) showStorageWarning('壁紙の画像データが大きすぎて保存できませんでした(壁紙以外の設定は保存しています)。小さい画像でお試しください。');
+  }
+}
 
 // アンビエントバージョン管理
 // roku_ambient_ver を独立キーではなく config 内で管理することで
@@ -1218,6 +1398,7 @@ function pomoStart(){
       pomoMoveNextPhase(true,true);
     } else pomoUpdDisp();
   },500);
+  updateDocTitle();
 }
 function pomoMoveNextPhase(snd=true, wasRunning=false){
   if(snd) playAlarm();
@@ -1247,13 +1428,24 @@ function pomoForcePhase(p){
   pomoUpdDisp(); pomoUpdateIcons(false);
 }
 function pomoSkip(){ if(config.timeSync) return; if(pomoTimerId){clearInterval(pomoTimerId);pomoTimerId=null;} pomoMoveNextPhase(false); }
+// ── タブのタイトル ──
+// 動いているタイマーがある時だけ時間を表示し、何も動いていなければサイト名(RokuDoro)にする。
+// 以前は各タイマーの表示更新のたびにタイトルを書き換えていたため、停止中でも「00:00.00 - SW」などが出ていた。
+// ポモドーロ(時刻同期モード中も含む)→ストップウォッチの順に優先する。通常タイマーは従来どおりタイトルに出さない。
+let _pomoTitle='', _swTitle='';
+function updateDocTitle(){
+  let t='RokuDoro';
+  if((pomoTimerId!==null || config.timeSync) && _pomoTitle) t=_pomoTitle;
+  else if(swTimerId!==null && _swTitle) t=_swTitle;
+  if(document.title!==t) document.title=t;
+}
 function pomoUpdDisp(){
   const m=Math.floor(Math.max(0,pomoTimeLeft)/60), s=Math.max(0,pomoTimeLeft)%60;
   const ts=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   const dispEl=document.getElementById('pomoDisp'); if(dispEl) dispEl.innerText=ts;
   const statusEl=document.getElementById('pomoStatusTag'); if(statusEl) statusEl.innerText=pomoState.toUpperCase();
   const setEl=document.getElementById('pomoSetLabel'); if(setEl) setEl.innerText=`SET ${pomoCurrentSet} / ${config.maxSets}`;
-  document.title=`${ts} - RokuDoro`;
+  _pomoTitle=`${ts} - RokuDoro`; updateDocTitle();
   pomoUpdateIcons(pomoTimerId!==null);
 }
 function pomoUpdateIcons(run){
@@ -1269,6 +1461,7 @@ function pomoUpdateIcons(run){
   if(resetBtn) resetBtn.disabled=sync;
   if(startBtn) startBtn.disabled=sync;
   if(skipBtn) skipBtn.disabled=sync;
+  updateDocTitle();
 }
 
 // ── 通常タイマー(Timer) ──
@@ -1383,6 +1576,7 @@ function swStart(){
     swTime=swStartLeft+e;
     swUpdDisp();
   },100);
+  updateDocTitle();
 }
 function swReset(){
   if(swTimerId){ clearInterval(swTimerId); swTimerId=null; }
@@ -1409,13 +1603,14 @@ function swUpdDisp(){
   const m=Math.floor(swTime/600), s=Math.floor((swTime%600)/10), ms=swTime%10;
   const ts=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${ms}0`;
   const d=document.getElementById('swDisp'); if(d) d.innerText=ts;
-  document.title=`${ts} - SW`;
+  _swTitle=`${ts} - SW`; updateDocTitle();
 }
 function swUpdateIcons(run){
   const play=document.getElementById('swPlayIcon'), pause=document.getElementById('swPauseIcon');
   if(play) play.style.display=run?'none':'block';
   if(pause) pause.style.display=run?'block':'none';
   const lb=document.getElementById('swLapBtn'); if(lb) lb.disabled=!run||swLaps.length>=3;
+  updateDocTitle();
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -1665,11 +1860,22 @@ function renderPlaylist(){
     const div    = document.createElement('div');
     div.className = 'list-item' + (active ? ' active' : '');
     div.draggable = true;
-    div.innerHTML = `
-      <span class="item-text" onclick="playYouTube('${vid.id}')">
-        ${isPl ? `<span style="font-size:9px;background:${active?'rgba(0,0,0,.25)':'#333'};color:${active?'inherit':'#aaa'};border-radius:4px;padding:1px 5px;margin-right:4px;flex-shrink:0;">PL</span>` : ''}${vid.title||vid.id}
-      </span>
-      <div style="color:#444;font-size:16px;cursor:pointer;flex-shrink:0;" onclick="removeVideo(${i})">×</div>`;
+    // タイトル・IDは共有URLやYouTube由来で信頼できないため、HTML文字列に差し込まず、要素と文字として組み立てる
+    const txt=document.createElement('span');
+    txt.className='item-text';
+    txt.onclick=()=>playYouTube(vid.id);
+    if(isPl){
+      const badge=document.createElement('span');
+      badge.style.cssText=`font-size:9px;background:${active?'rgba(0,0,0,.25)':'#333'};color:${active?'inherit':'#aaa'};border-radius:4px;padding:1px 5px;margin-right:4px;flex-shrink:0;`;
+      badge.textContent='PL';
+      txt.appendChild(badge);
+    }
+    txt.appendChild(document.createTextNode(vid.title||vid.id));
+    const del=document.createElement('div');
+    del.style.cssText='color:#444;font-size:16px;cursor:pointer;flex-shrink:0;';
+    del.textContent='×';
+    del.onclick=()=>removeVideo(i);
+    div.appendChild(txt); div.appendChild(del);
     div.addEventListener('dragstart', e=>{e.dataTransfer.setData('vidx',i);div.classList.add('dragging');});
     div.addEventListener('dragend', ()=>div.classList.remove('dragging'));
     div.addEventListener('dragover', e=>e.preventDefault());
@@ -1824,7 +2030,7 @@ async function fetchPlItems(pl){
     ytPlCache[pl.listId]=items;
     renderPlItems(items);
   } catch(err){
-    cont.innerHTML=`<div style="color:var(--text-dim);font-size:11px;padding:8px 0;line-height:1.8;">取得失敗<br><span style="color:#555;font-size:10px;">${err.message}</span></div>`;
+    cont.innerHTML=`<div style="color:var(--text-dim);font-size:11px;padding:8px 0;line-height:1.8;">取得失敗<br><span style="color:#555;font-size:10px;">${escapeHtml(err.message)}</span></div>`;
   }
 }
 
@@ -1838,7 +2044,7 @@ function renderPlItems(items){
   items.forEach((item)=>{
     const div=document.createElement('div');
     div.className='list-item'+(item.id===curVidId?' active':'');
-    div.innerHTML=`<span class="item-text" style="font-size:11px;">${item.title}</span>`;
+    const t=document.createElement('span'); t.className='item-text'; t.style.fontSize='11px'; t.textContent=item.title; div.appendChild(t);
     div.onclick=()=>{
       // 動画IDで直接再生（インデックス不一致を回避）
       try{
@@ -1964,9 +2170,13 @@ function renderAmbientUI(){
     const canDel=isYt||isLF;
     const d=document.createElement('div'); d.className='ambient-item'+(amb.playing?' active':'');
     d.innerHTML=`<div style="color:var(--text-dim);display:flex;align-items:center;width:24px;justify-content:center;">${icon}</div>
-      <div class="ambient-icon" onclick="toggleAmbPlay('${amb.id}')"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">${playI}</svg></div>
-      <input type="range" min="0" max="100" value="${amb.vol}" style="flex:1" oninput="updateAmbVol('${amb.id}',this.value)">
-      ${canDel?`<button class="ambient-del-btn" onclick="deleteAmb('${amb.id}')">✕</button><div class="ambient-name">${amb.name||''}</div>`:''}`;
+      <div class="ambient-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">${playI}</svg></div>
+      <input type="range" min="0" max="100" value="${Number(amb.vol)||0}" style="flex:1">
+      ${canDel?`<button class="ambient-del-btn">✕</button><div class="ambient-name">${escapeHtml(amb.name||'')}</div>`:''}`;
+    // IDや名前を、HTMLやクリック時のコードの文字列として埋め込まない(名前に " や < を含むファイル名などでも壊れない)
+    d.querySelector('.ambient-icon').onclick=()=>toggleAmbPlay(amb.id);
+    d.querySelector('input[type=range]').oninput=function(){ updateAmbVol(amb.id,this.value); };
+    const ambDel=d.querySelector('.ambient-del-btn'); if(ambDel) ambDel.onclick=()=>deleteAmb(amb.id);
     cont.appendChild(d);
   });
 }
@@ -2209,9 +2419,12 @@ function renderSearchSiteList(){
     item.draggable=true;
     item.innerHTML=`
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" width="12" height="12" style="flex-shrink:0;opacity:.5;"><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-      <div class="search-site-favicon"><img src="${fav}" alt="${s.name}" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\\'font-size:10px;color:#777;\\'>${s.name.substring(0,2).toUpperCase()}</span>'"></div>
-      <div class="search-site-info"><div class="search-site-name">${s.name}</div><div class="search-site-url">${s.url}</div></div>
-      ${searchSites.length>1?`<button class="search-site-del" onclick="removeSearchSite('${s.id}')">✕</button>`:''}`;
+      <div class="search-site-favicon"><img src="${escapeHtml(fav)}" alt="${escapeHtml(s.name)}"></div>
+      <div class="search-site-info"><div class="search-site-name">${escapeHtml(s.name)}</div><div class="search-site-url">${escapeHtml(s.url)}</div></div>
+      ${searchSites.length>1?`<button class="search-site-del">✕</button>`:''}`;
+    const favImg=item.querySelector('.search-site-favicon img');
+    favImg.onerror=function(){ const sp=document.createElement('span'); sp.style.cssText='font-size:10px;color:#777;'; sp.textContent=String(s.name).substring(0,2).toUpperCase(); const par=this.parentNode; par.innerHTML=''; par.appendChild(sp); };
+    const siteDel=item.querySelector('.search-site-del'); if(siteDel) siteDel.onclick=()=>removeSearchSite(s.id);
     item.addEventListener('dragstart',e=>{ e.dataTransfer.setData('ssite',s.id); item.style.opacity='.4'; });
     item.addEventListener('dragend',()=>item.style.opacity='1');
     item.addEventListener('dragover',e=>{ e.preventDefault(); item.style.background='#1e1e1e'; });
@@ -2864,7 +3077,7 @@ function renderQuickAccessList(){
   list.forEach(item=>{
     const a=document.createElement('a');
     a.className='qa-item';
-    a.href=item.url; a.target='_blank'; a.rel='noopener noreferrer';
+    a.href=/^https?:\/\//i.test(item.url||'') ? item.url : '#'; a.target='_blank'; a.rel='noopener noreferrer';
     a.innerHTML=`
       <span class="qa-name">${escapeHtml(item.name)}</span>
       <button class="qa-del-btn" title="削除">✕</button>`;
@@ -2932,6 +3145,8 @@ function renderReminderList(){
     cont.appendChild(el);
   });
 }
+// 開きっぱなしでも、時間が過ぎたリマインダーが「期限切れ」の表示になるよう、1分ごとに描画し直す
+setInterval(()=>{ if(getReminders().length) renderReminderList(); }, 60*1000);
 
 // ── テキストのその場編集(ToDo・Routine共通) ──
 // ダブルクリック(スマホはダブルタップ)で編集、Enterまたは枠の外をクリックで保存、Escで取り消し。
@@ -3193,12 +3408,32 @@ function generateSyncQR(){
   _syncUrl=location.href.split('?')[0]+'?sync='+b64Enc(JSON.stringify(data));
   const box=document.getElementById('syncQrBox'), can=document.getElementById('syncQrCanvas');
   can.innerHTML=''; box.style.display='block';
-  if(typeof QRCode!=='undefined') new QRCode(can,{text:_syncUrl,width:180,height:180,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
-  else can.innerHTML=`<div style="font-size:9px;color:#333;word-break:break-all;max-width:180px;padding:4px;">${_syncUrl}</div>`;
+  try{
+    if(typeof QRCode==='undefined') throw new Error('QRライブラリ未読込');
+    new QRCode(can,{text:_syncUrl,width:180,height:180,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
+  }catch(e){
+    // データが大きすぎてQRにできない場合や、ライブラリを読み込めなかった場合は、URLのコピーで共有してもらう
+    can.innerHTML='';
+    const msg=document.createElement('div');
+    msg.style.cssText='font-size:10px;color:#333;max-width:220px;padding:4px;line-height:1.6;';
+    msg.textContent='データが大きいためQRコードにできません。下の「Copy URL」で共有してください。';
+    can.appendChild(msg);
+  }
 }
 function copySyncUrl(){
   if(!_syncUrl) return;
-  navigator.clipboard.writeText(_syncUrl).then(()=>{ const b=document.querySelector('#syncQrBox .search-add-btn'); b.textContent='✓ Copied!'; setTimeout(()=>b.textContent='📋 Copy URL',1500); }).catch(()=>{ const t=document.createElement('textarea'); t.value=_syncUrl; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); });
+  const done=()=>{ const b=document.querySelector('#syncQrBox .search-add-btn'); if(!b) return; b.textContent='✓ Copied!'; setTimeout(()=>b.textContent='📋 Copy URL',1500); };
+  // navigator.clipboard は https以外のページや古いブラウザでは存在しないため、その場合は代替の方法でコピーする
+  const fallback=()=>{
+    const t=document.createElement('textarea');
+    t.value=_syncUrl; t.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(t); t.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+    if(ok) done();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(_syncUrl).then(done).catch(fallback);
+  else fallback();
 }
 function loadSyncUrl(){
   const inp=document.getElementById('syncUrlInput').value.trim(); if(!inp){alert('同期URLを貼り付けてください');return;}
@@ -3206,14 +3441,10 @@ function loadSyncUrl(){
     const ps=inp.includes('?sync=')?inp.split('?sync=')[1].split('&')[0]:inp;
     const d=JSON.parse(b64Dec(ps)); if(d.v!==1)throw new Error('Invalid version');
     if(confirm('現在のデータを上書きして同期しますか？\n※メモ・ToDo・プレイリストが置き換えられます')){
-      if(d.note!==undefined)LS.set('roku_note',d.note);
-      if(d.todos)LS.set('roku_todos',JSON.stringify(d.todos));
-      if(d.playlist)LS.set('roku_playlist',JSON.stringify(d.playlist));
-      if(d.theme_color)LS.set('roku_theme_color',d.theme_color);
-      if(d.theme_light)LS.set('roku_theme_light',d.theme_light);
+      const clean=applySyncPayload(d);
       // リロードせずその場で反映
       const note=document.getElementById('noteArea');
-      if(note) note.value=d.note||'';
+      if(note) note.value=clean.note||'';
       todos=JSON.parse(LS.get('roku_todos')||'[]'); renderTodos();
       playlist=JSON.parse(LS.get('roku_playlist')||'[]').map(v=>({...v,type:v.type||(v.listId?'playlist':'video')}));
       savePlaylist(); renderPlaylist();
@@ -3335,7 +3566,6 @@ initUI();
 // ════════════════════════════════════════════════════════════════
 // PAGES（複数ページ / ウィジェット化 基盤）
 // ════════════════════════════════════════════════════════════════
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // ── ウィジェットカタログ ──
 // singleton:true のものはアプリ全体でインスタンスが1つだけ(実DOMノードをページ間で移動させる＝再生/カウントは途切れない)
@@ -3438,7 +3668,7 @@ function migrateLegacyDataIfNeeded(){
 
 function purgeRemovedWidgetTypes(){
   // 廃止したRSSカードの保存データ(フィード一覧・記事キャッシュ・中継の設定)を削除
-  Object.keys(localStorage).filter(k=>k==='roku_rss_feeds'||k==='roku_rss_relay'||k.indexOf('roku_rss_cache_')===0).forEach(k=>LS.remove(k));
+  try{ Object.keys(localStorage).filter(k=>k==='roku_rss_feeds'||k==='roku_rss_relay'||k.indexOf('roku_rss_cache_')===0).forEach(k=>LS.remove(k)); }catch(e){ /* 保存が使えない環境では何もしない */ }
   pages.forEach(p=>{
     const list=getPageWidgets(p.id);
     const filtered=list.filter(w=>WIDGET_DEFS[w.type]);
@@ -3446,6 +3676,8 @@ function purgeRemovedWidgetTypes(){
   });
 }
 function initPagesSystem(){
+  checkStorageHealth();
+  initBackupUi();
   migrateLegacyDataIfNeeded();
   purgeRemovedWidgetTypes();
   currentPageId = resolveStartupPageId();
