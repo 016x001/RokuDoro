@@ -1283,6 +1283,8 @@ function preloadAlarm(u){ alarmAudio.src=u; alarmAudio.load(); }
 // ── Pomodoro ──
 let pomoTimerId=null, pomoState='focus', pomoCurrentSet=1;
 let pomoTimeLeft=config.focusM*60, pomoStartAt=null, pomoStartLeft=0;
+// タブのタイトル用(updateDocTitle で使う)。時刻同期モードでは起動直後の updateClock() から使われるため、それより前に宣言しておく
+let _pomoTitle='', _swTitle='';
 
 function pomoSyncToClock(){
   const n=new Date(), min=n.getMinutes(), sec=n.getSeconds();
@@ -1375,7 +1377,6 @@ function pomoSkip(){ if(config.timeSync) return; if(pomoTimerId){clearInterval(p
 // 動いているタイマーがある時だけ時間を表示し、何も動いていなければサイト名(RokuDoro)にする。
 // 以前は各タイマーの表示更新のたびにタイトルを書き換えていたため、停止中でも「00:00.00 - SW」などが出ていた。
 // ポモドーロ(時刻同期モード中も含む)→ストップウォッチの順に優先する。通常タイマーは従来どおりタイトルに出さない。
-let _pomoTitle='', _swTitle='';
 function updateDocTitle(){
   let t='RokuDoro';
   if((pomoTimerId!==null || config.timeSync) && _pomoTitle) t=_pomoTitle;
