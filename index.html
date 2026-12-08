@@ -9,6 +9,13 @@
 <meta property="og:url" content="">
 <script>document.querySelector('meta[property="og:url"]').content=location.href.split('?')[0];</script>
 <link rel="icon" href="ファビコン_tip.png" type="image/png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RokuDoro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -4097,6 +4104,15 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkTo
 initToolWindows();
 initPagesSystem();
 checkTodoDue(true);
+</script>
+<script>
+// PWA: Service Worker を登録する(オフライン起動・ホーム画面へのインストール用)。
+// file:// など対応していない環境では何もしない。
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(e){ try{ console.warn('Service Worker を登録できませんでした:', e); }catch(_){} });
+  });
+}
 </script>
 </body>
 </html>
