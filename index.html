@@ -19,10 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 /* ── テーマ変数 ── */
-:root{--bg:#000;--panel:#0a0a0a;--border:#222;--text-main:#fff;--text-dim:#777;--accent:#fff}
+:root{--bg:#000;--panel:#0a0a0a;--border:#222;--text-main:#fff;--text-dim:#777;--accent:#fff;--surface:#111;--surface-hover:#1a1a1a;--field:#000;--track:#222;--line:#222;--ctrl-text:#bbb}
 :root[data-theme="slate"]{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text-main:#e6edf3;--text-dim:#8b949e;--accent:#58a6ff}
 :root[data-theme="forest"]{--bg:#0d1a0f;--panel:#122016;--border:#1f3424;--text-main:#d4e8d4;--text-dim:#6b9b6b;--accent:#56c172}
 :root[data-theme="dusk"]{--bg:#110d1a;--panel:#1a1326;--border:#2d2040;--text-main:#e8d8ff;--text-dim:#8878aa;--accent:#c084fc}
@@ -88,7 +87,7 @@ body{background-color:var(--bg);color:var(--text-main);font-family:'Share Tech M
 .btn-icon.main{background:var(--accent);color:#000;border:none;height:40px}
 .btn-icon:disabled{opacity:.2;cursor:not-allowed}
 .btn-icon:hover{background:var(--border);border-color:var(--border)}.btn-icon.main:hover{background:var(--accent);opacity:.85}
-.btn-phase{background:#111;border:1px solid var(--border);color:#bbb;border-radius:10px;padding:5px 11px;font-size:10px;cursor:pointer;text-transform:uppercase;font-weight:bold;transition:.2s;font-family:'Share Tech Mono',monospace}
+.btn-phase{background:var(--surface);border:1px solid var(--border);color:var(--ctrl-text);border-radius:10px;padding:5px 11px;font-size:10px;cursor:pointer;text-transform:uppercase;font-weight:bold;transition:.2s;font-family:'Share Tech Mono',monospace}
 .btn-phase:hover{border-color:var(--accent);color:var(--text-main)}
 .btn-phase.active{background:var(--accent);color:#000;border-color:var(--accent)}
 .btn-phase:disabled{opacity:.25;cursor:not-allowed;pointer-events:none}
@@ -109,9 +108,9 @@ body{background-color:var(--bg);color:var(--text-main);font-family:'Share Tech M
 .scrollable:hover::-webkit-scrollbar-thumb,.video-list-container:hover::-webkit-scrollbar-thumb,.todo-list:hover::-webkit-scrollbar-thumb,textarea:hover::-webkit-scrollbar-thumb{background:#333}
 
 /* ── スライダー ── */
-input[type="range"]{width:100%;height:6px;appearance:none;background:#222;border-radius:3px;outline:none;margin:8px 0}
-input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:#fff;border-radius:50%;border:3px solid #000;cursor:pointer}
-input[type="text"]{background:#000;border:1px solid var(--border);border-radius:10px;color:#fff;padding:8px 12px;font-size:11px;outline:none;flex:1;min-width:0;height:32px}
+input[type="range"]{width:100%;height:6px;appearance:none;background:var(--track);border-radius:3px;outline:none;margin:8px 0}
+input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:#fff;border-radius:50%;border:3px solid var(--field);cursor:pointer}
+input[type="text"]{background:var(--field);border:1px solid var(--border);border-radius:10px;color:#fff;padding:8px 12px;font-size:11px;outline:none;flex:1;min-width:0;height:32px}
 textarea{width:100%;height:100%;background:transparent;border:none;color:#ccc;resize:none;font-size:15px;outline:none;line-height:1.6;font-family:'Share Tech Mono',monospace}
 
 /* ── タイマー ── */
@@ -126,16 +125,16 @@ textarea{width:100%;height:100%;background:transparent;border:none;color:#ccc;re
 .set-display{font-size:12px;margin-top:3px;color:var(--text-dim)}
 .phase-switch-group{display:flex;gap:8px;justify-content:center;margin:8px 0 0 0}
 .timer-header-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:0}
-.timer-tabs{display:flex;gap:6px;justify-content:center;background:#111;border-radius:10px;padding:3px;width:100%}
+.timer-tabs{display:flex;gap:6px;justify-content:center;background:var(--surface);border-radius:10px;padding:3px;width:100%}
 .timer-tab{flex:1;background:transparent;border:none;color:var(--text-dim);padding:7px;border-radius:7px;font-family:'Share Tech Mono',monospace;font-size:10px;cursor:pointer;transition:.2s;font-weight:bold}
-.timer-tab:hover{color:var(--text-main)}.timer-tab.active{background:#222;color:var(--text-main)}
+.timer-tab:hover{color:var(--text-main)}.timer-tab.active{background:var(--track);color:var(--text-main)}
 .controls{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:7px;margin:0;padding:0}
-.controls .btn-icon:not(.main){background:#111}
+.controls .btn-icon:not(.main){background:var(--surface)}
 .controls .btn-icon:not(.main):hover{background:var(--border);border-color:var(--text-dim)}
 [data-theme^="light"] .controls .btn-icon:not(.main){background:var(--bg)}
 .switch{position:relative;display:inline-block;width:26px;height:14px}
 .switch input{position:absolute;top:0;left:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.slider-round{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#222;transition:.3s;border-radius:34px}
+.slider-round{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:var(--track);transition:.3s;border-radius:34px}
 .slider-round:before{position:absolute;content:"";height:10px;width:10px;left:2px;bottom:2px;background-color:#555;transition:.3s;border-radius:50%}
 input:checked+.slider-round{background-color:var(--accent)}
 input:checked+.slider-round:before{transform:translateX(12px);background-color:#000}
@@ -157,11 +156,15 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .setting-value-text{font-size:18px;color:var(--text-main)}
 .mode-toggle-wrap{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .mode-toggle-label{font-size:10px;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;font-weight:900;flex:1}
-.mode-toggle-btn{background:#111;border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:10px;color:var(--text-dim);cursor:pointer;font-family:'Share Tech Mono',monospace;font-weight:bold;transition:.2s;white-space:nowrap}
+.mode-toggle-btn{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:10px;color:var(--text-dim);cursor:pointer;font-family:'Share Tech Mono',monospace;font-weight:bold;transition:.2s;white-space:nowrap}
 .mode-toggle-btn:hover{color:var(--text-main);border-color:var(--text-dim)}
 .theme-picker{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .theme-dot{width:14px;height:14px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.2s;flex-shrink:0}
 .theme-dot:hover{transform:scale(1.3)}.theme-dot.active{border-color:var(--text-main);transform:scale(1.2)}
+.theme-custom-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.theme-custom-row.active #themeCustomPicker{border-color:var(--text-main)}
+#themeCustomPicker{width:34px;height:26px;padding:0;border:2px solid var(--border);border-radius:8px;background:transparent;cursor:pointer;flex-shrink:0}
+
 
 /* ── URL Sync ── */
 .search-add-btn{background:var(--accent);color:var(--bg);border:none;border-radius:8px;padding:8px 0;font-size:11px;font-family:'Share Tech Mono',monospace;font-weight:bold;cursor:pointer;width:100%;margin-top:6px;transition:.2s}
@@ -201,7 +204,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 #calWin{width:340px}
 .cal-header{display:flex;justify-content:space-between;align-items:center}
 .cal-title{font-size:15px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-weight:bold}
-.cal-nav{background:#111;border:1px solid var(--border);border-radius:8px;color:var(--text-main);font-size:16px;cursor:pointer;padding:5px 13px;font-family:'Share Tech Mono',monospace;transition:.15s}
+.cal-nav{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-main);font-size:16px;cursor:pointer;padding:5px 13px;font-family:'Share Tech Mono',monospace;transition:.15s}
 .cal-nav:hover{color:var(--text-main);border-color:var(--text-dim);background:var(--border)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal-day-label{font-size:11px;color:var(--text-dim);padding:5px 0;font-family:'Share Tech Mono',monospace}
@@ -220,7 +223,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 
 /* ── クイックアクセス ── */
 .qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.qa-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:#111;border:1px solid var(--border);border-radius:10px;padding:10px 4px;cursor:pointer;text-decoration:none;transition:.15s}
+.qa-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 4px;cursor:pointer;text-decoration:none;transition:.15s}
 [data-theme^="light"] .qa-item{background:var(--bg)}
 .qa-item:hover{border-color:var(--accent)}
 .qa-icon{width:22px;height:22px;color:var(--text-main)}
@@ -238,7 +241,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .todo-text{touch-action:manipulation}
 
 /* ── クリップボード ── */
-.clip-item{display:flex;align-items:flex-start;gap:8px;background:#111;border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;transition:.15s}
+.clip-item{display:flex;align-items:flex-start;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;transition:.15s}
 [data-theme^="light"] .clip-item{background:var(--bg)}
 .clip-item:hover{border-color:var(--accent)}
 .clip-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -250,7 +253,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 /* ── ToDo ── */
 .todo-input-group{display:flex;gap:8px;width:100%;align-items:center}
 .todo-list{margin-top:15px;flex:1;min-height:0}
-.todo-item{display:flex;align-items:center;gap:12px;padding:6px 15px;margin-bottom:5px;background:#111;border:1px solid #222;border-left:6px solid #333;border-radius:12px;font-size:13px;width:100%;transition:.3s;cursor:move;color:#ccc}
+.todo-item{display:flex;align-items:center;gap:12px;padding:6px 15px;margin-bottom:5px;background:var(--surface);border:1px solid var(--line);border-left:6px solid #333;border-radius:12px;font-size:13px;width:100%;transition:.3s;cursor:move;color:#ccc}
 .todo-item.done{opacity:.4;text-decoration:line-through;color:#777}
 .custom-checkbox{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;background:var(--bg);flex-shrink:0}
 .custom-checkbox.checked{background:var(--accent);border-color:var(--accent)}
@@ -276,7 +279,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .due-toast-close{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;padding:0;line-height:1}
 .due-toast-close:hover{color:var(--text-main)}
 .todo-text{flex:1;outline:none;transition:.2s;word-break:break-all}
-.todo-text[contenteditable="true"]{background:#222;padding:2px 5px;border-radius:4px;color:#fff;cursor:text}
+.todo-text[contenteditable="true"]{background:var(--track);padding:2px 5px;border-radius:4px;color:#fff;cursor:text}
 .color-selector-btn{width:32px;height:32px;border-radius:10px;border:1px solid #333;cursor:pointer;flex-shrink:0;transition:.2s}
 .color-dot{width:12px;height:12px;border-radius:50%;cursor:pointer;border:1px solid #333;flex-shrink:0}
 .list-item.dragging{opacity:.5}
@@ -285,10 +288,19 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .video-container{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--border);position:relative;flex-shrink:0}
 .video-player-frame{position:absolute;top:0;left:0;width:100%;height:100%}
 .video-player-frame iframe{width:100%;height:100%;border:none;outline:none}
+/* YouTubeプレイヤーを作る前の仮の表示(押すと読み込んで再生) */
+#ytFacade{display:none;position:absolute;inset:0;z-index:6;align-items:center;justify-content:center;cursor:pointer;background:#000 center/cover no-repeat}
+#ytFacade::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.15) 55%,rgba(0,0,0,.25))}
+#ytFacade.loading{cursor:progress}
+.yt-facade-play{position:relative;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.yt-facade-play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+#ytFacade:hover .yt-facade-play{transform:scale(1.1)}
+#ytFacade.loading .yt-facade-play{opacity:.4;transform:none}
+.yt-facade-title{position:absolute;left:12px;right:12px;bottom:8px;font-size:11px;letter-spacing:.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .video-controls-panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .url-group{display:flex;gap:8px;width:100%;margin-bottom:5px}
 .video-list-container{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-.list-item{font-size:11px;padding:10px;color:#aaa;cursor:move;border-radius:16px;background:#111;border:1px solid #222;display:flex;align-items:center;gap:10px}
+.list-item{font-size:11px;padding:10px;color:#aaa;cursor:move;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .list-item.active{background:#fff;color:#000}
 .item-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;font-weight:bold}
 
@@ -301,7 +313,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 
 /* ── アンビエント ── */
 .ambient-panel{flex-grow:1;border-radius:10px;padding:10px 0;display:flex;flex-direction:column;gap:5px}
-.ambient-item{display:flex;align-items:center;gap:8px;background:#111;padding:6px 12px;border-radius:12px;border:1px solid #222;position:relative}
+.ambient-item{display:flex;align-items:center;gap:8px;background:var(--surface);padding:6px 12px;border-radius:12px;border:1px solid var(--line);position:relative}
 .ambient-icon{width:24px;height:24px;color:var(--text-main);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;border-radius:50%}
 .ambient-icon:hover{background:var(--border);color:var(--text-main)}
 .ambient-item.active .ambient-icon{color:var(--accent)}
@@ -310,9 +322,9 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .ambient-name{font-size:10px;color:#777;position:absolute;bottom:5px;right:20px;max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 
 /* ── サウンド ── */
-details{background:#111;border-radius:12px;padding:5px 12px;margin-top:5px;border:1px solid var(--border)}
+details{background:var(--surface);border-radius:12px;padding:5px 12px;margin-top:5px;border:1px solid var(--border)}
 summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outline:none;list-style:none}
-.sound-opt{padding:10px 8px;border-bottom:1px solid #222;cursor:pointer;color:var(--text-dim);font-size:12px}
+.sound-opt{padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--text-dim);font-size:12px}
 
 .favicon-fallback{width:18px;height:18px;border-radius:3px;background:#333;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-weight:bold}
 
@@ -339,7 +351,7 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 
 /* ── アイコン選択グリッド ── */
 .icon-picker-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.icon-pick-btn{display:flex;align-items:center;justify-content:center;background:#111;border:1px solid var(--border);border-radius:10px;height:38px;color:var(--text-dim);cursor:pointer;transition:.15s}
+.icon-pick-btn{display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;height:38px;color:var(--text-dim);cursor:pointer;transition:.15s}
 .icon-pick-btn:hover{border-color:var(--text-dim);color:var(--text-main)}
 .icon-pick-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .icon-pick-btn svg{width:16px;height:16px}
@@ -348,13 +360,13 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .page-icon-btn svg{width:15px;height:15px}
 
 /* ── ページ設定 / ウィジェット追加ポップアップ共通 ── */
-.page-manage-row{display:flex;align-items:center;gap:8px;background:#111;border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.page-manage-row{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
 .page-manage-row .page-name-edit{flex:1;outline:none;font-size:12px;color:var(--text-main);min-width:0}
-.page-manage-row .page-name-edit:focus{background:#222;border-radius:5px;padding:2px 5px}
+.page-manage-row .page-name-edit:focus{background:var(--track);border-radius:5px;padding:2px 5px}
 .page-del-btn{background:transparent;border:none;color:#555;font-size:14px;cursor:pointer;padding:0 2px;transition:.15s;flex-shrink:0}
 .page-del-btn:hover{color:#ff4444}
-.widget-pick-btn{width:100%;text-align:left;background:#111;border:1px solid var(--border);border-radius:12px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-size:13px;font-weight:bold;padding:12px 14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.widget-pick-btn:hover{border-color:var(--accent);background:#1a1a1a}
+.widget-pick-btn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-size:13px;font-weight:bold;padding:12px 14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.widget-pick-btn:hover{border-color:var(--accent);background:var(--surface-hover)}
 .widget-genres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 12px;align-items:start}
 .widget-genre-title{font-size:10px;color:var(--text-main);letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
 .widget-genre .widget-pick-btn{padding:8px 10px;font-size:12px;margin-bottom:6px;border-radius:10px;white-space:nowrap}
@@ -406,6 +418,7 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 
 [data-theme^="light"] .app-header{background:var(--bg)}
 [data-theme^="light"] .page-tab-btn{color:var(--text-main);border-color:var(--border)}
+[data-theme^="light"] .page-tab-btn.active{color:#fff}   /* ライトのアクセントは暗い色なので、選択中のタブの文字は白 */
 [data-theme^="light"] .icon-pick-btn{background:var(--bg);border-color:var(--border);color:var(--text-main)}
 [data-theme^="light"] .page-manage-row{background:var(--bg);border-color:var(--border)}
 [data-theme^="light"] .widget-pick-btn{background:var(--bg);border-color:var(--border);color:var(--text-main)}
@@ -418,7 +431,7 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .shortcut-box h3{margin:0 0 18px;font-size:12px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;font-family:'Share Tech Mono',monospace}
 .shortcut-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);gap:24px}
 .shortcut-row:last-child{border-bottom:none}
-.shortcut-key{background:#222;border:1px solid #444;border-radius:6px;padding:3px 9px;font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--text-main);white-space:nowrap}
+.shortcut-key{background:var(--track);border:1px solid #444;border-radius:6px;padding:3px 9px;font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--text-main);white-space:nowrap}
 .shortcut-desc{font-size:12px;color:var(--text-dim);font-family:'Share Tech Mono',monospace}
 
 /* ── フッター ── */
@@ -429,9 +442,9 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .credits-key{flex:0 0 108px;font-size:10px;letter-spacing:1px;font-weight:700;padding-top:2px;text-transform:uppercase}
 .credits-row a,.credits-note a{color:var(--text-main);text-decoration:underline;text-underline-offset:3px}
 .credits-row a:hover,.credits-note a:hover{color:var(--accent)}
-.credits-note{font-size:11px;line-height:1.7;color:var(--text-main);background:#111;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.credits-note{font-size:11px;line-height:1.7;color:var(--text-main);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 [data-theme^="light"] .credits-note{background:var(--bg)}
-.credits-contact{display:block;text-align:center;background:#111;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--text-main);text-decoration:none;transition:.2s}
+.credits-contact{display:block;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--text-main);text-decoration:none;transition:.2s}
 [data-theme^="light"] .credits-contact{background:var(--bg)}
 .credits-contact:hover{border-color:var(--accent);background:var(--border)}
 
@@ -440,13 +453,13 @@ body.has-wallpaper .panel,
 body.has-wallpaper .video-controls-panel,
 body.has-wallpaper .float-win,
 body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
-  background:rgba(10,10,10,var(--card-opacity,.6));
+  background:rgba(var(--card-rgb,10,10,10),var(--card-opacity,.6));  /* --card-rgb はカスタムテーマの時だけ設定される(未設定なら従来の黒) */
 }
 [data-theme^="light"] body.has-wallpaper .panel,
 [data-theme^="light"] body.has-wallpaper .video-controls-panel,
 [data-theme^="light"] body.has-wallpaper .float-win,
 [data-theme^="light"] body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
-  background:rgba(255,255,255,var(--card-opacity,.6));
+  background:rgba(var(--card-rgb,255,255,255),var(--card-opacity,.6));
 }
 
 /* ── 壁紙 ── */
@@ -551,7 +564,8 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
     <!-- YouTube プレイヤー -->
     <div id="ytPlayerPanel" class="panel yt-player-panel" style="padding:0;overflow:hidden;border-radius:10px;aspect-ratio:16/9;background:#000;">
       <div class="video-container" style="border:none;border-radius:0;">
-        <div id="ytPlayerWrapper" class="video-player-frame"><div id="player" style="width:100%;height:100%;background:#000;"></div></div>
+        <div id="ytPlayerWrapper" class="video-player-frame"><div id="player" style="width:100%;height:100%;background:#000;"></div>
+          <div id="ytFacade" role="button" tabindex="0" title="押すとYouTubeを読み込んで再生します" onclick="startMusicPlayer()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startMusicPlayer();}"><div class="yt-facade-play"></div><div class="yt-facade-title" id="ytFacadeTitle"></div></div></div>
       </div>
     </div>
     <!-- ローカル音楽プレイヤー -->
@@ -840,6 +854,9 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
         <div class="theme-dot"        data-theme="amber"  style="background:#fbbf24;" onclick="applyColor('amber')"></div>
         <div class="theme-dot"        data-theme="rose"   style="background:#fb7185;" onclick="applyColor('rose')"></div>
       </div>
+      <div class="theme-custom-row" id="themeCustomRow">
+        <input type="color" id="themeCustomPicker" title="好きな色を選ぶ(アクセントカラー)">
+      </div>
     </div>
     <div class="setting-item compact">
       <div style="margin-bottom:8px;"><span class="setting-label-text">📐 Max Columns</span></div>
@@ -849,12 +866,9 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
     <!-- Wallpaper -->
     <div class="setting-item compact" style="margin-top:4px;">
       <div style="margin-bottom:8px;"><span class="setting-label-text">🖼 Wallpaper</span></div>
-      <!-- サムネイル行（プリセット） -->
+      <!-- NONEボタン(内蔵の壁紙は廃止) -->
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
         <button class="wp-none-btn active" id="wpNoneBtn" onclick="setWallpaper(null)">NONE</button>
-        <img class="wp-thumb" src="wallpaper/rr-abrot-pNIgH0y3upM-unsplash .jpg"   alt="Cafe"  onclick="setWallpaper('local','wallpaper/rr-abrot-pNIgH0y3upM-unsplash .jpg','cafe')"   data-wp="cafe">
-        <img class="wp-thumb" src="wallpaper/unseen-studio-WvuTnXz1hSc-unsplash.jpg" alt="Desk"  onclick="setWallpaper('local','wallpaper/unseen-studio-WvuTnXz1hSc-unsplash.jpg','desk')"   data-wp="desk">
-        <img class="wp-thumb" src="wallpaper/white-rainforest-Pubp6-BHAVI-unsplash.jpg" alt="Stars" onclick="setWallpaper('local','wallpaper/white-rainforest-Pubp6-BHAVI-unsplash.jpg','stars')" data-wp="stars">
       </div>
       <!-- カスタム壁紙行 -->
       <div id="wpCustomRow" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;min-height:0;"></div>
@@ -968,7 +982,6 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
     </div>
     <div class="credits-section">
       <div class="credits-heading">PHOTOS</div>
-      <div class="credits-row"><span class="credits-key">Wallpaper</span><span><a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></div>
     </div>
     <div class="credits-section">
       <div class="credits-heading">DATA &amp; SERVICES</div>
@@ -992,12 +1005,16 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
 const STORAGE_KEY = 'rokudoro_config';
 const YT_API_KEY  = 'AIzaSyCK9eT4ZpIZLYXypNvwtVKkF-C151Z5tx4';
 
+// アラーム音は、同じ場所の Alarm フォルダに置いたファイルを使う。
+// fallback は以前使っていた外部サイトのURL。Alarm フォルダにファイルが無い時の代わり、および保存済みの設定の置き換えに使う。
 const systemSounds = [
-  {name:'Sound 01',url:'https://www.springin.org/wp-content/uploads/2022/06/%E6%B1%BA%E5%AE%9A2.mp3'},
-  {name:'Sound 02',url:'https://www.springin.org/wp-content/uploads/2022/06/%E6%B1%BA%E5%AE%9A15.mp3'},
-  {name:'Sound 03',url:'https://www.springin.org/wp-content/uploads/2022/06/%E6%AD%A3%E8%A7%A37.mp3'},
-  {name:'Sound 04',url:'https://www.springin.org/wp-content/uploads/2022/06/%E5%87%BA%E9%A1%8C3.mp3'}
+  {name:'Sound 01',url:'Alarm/決定2.mp3',  fallback:'https://www.springin.org/wp-content/uploads/2022/06/%E6%B1%BA%E5%AE%9A2.mp3'},
+  {name:'Sound 02',url:'Alarm/決定15.mp3', fallback:'https://www.springin.org/wp-content/uploads/2022/06/%E6%B1%BA%E5%AE%9A15.mp3'},
+  {name:'Sound 03',url:'Alarm/正解7.mp3',  fallback:'https://www.springin.org/wp-content/uploads/2022/06/%E6%AD%A3%E8%A7%A37.mp3'},
+  {name:'Sound 04',url:'Alarm/出題3.mp3',  fallback:'https://www.springin.org/wp-content/uploads/2022/06/%E5%87%BA%E9%A1%8C3.mp3'}
 ];
+// 以前の版で保存された設定が外部サイトのURLなら、同じ音の内部ファイルに置き換える
+function _migrateAlarmUrl(u){ const hit=systemSounds.find(x=>x.fallback===u); return hit?hit.url:u; }
 const DEFAULT_AMBIENT = [
   {id:'rain', name:'Rain', type:'local',src:'Ambient/VSQSE_rain_05.ogg',  vol:30,playing:false,icon:'<path d="M16 13v8"/><path d="M8 13v8"/><path d="M12 15v8"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>'},
   {id:'fire', name:'Fire', type:'local',src:'https://www.springin.org/wp-content/uploads/2022/06/%E7%84%9A%E3%81%8D%E7%81%AB%E3%83%AB%E3%83%BC%E3%83%95%E3%82%9A.mp3',vol:30,playing:false,icon:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'},
@@ -1111,6 +1128,7 @@ function sanitizeSyncPayload(d){
   const keys=Array.prototype.map.call(document.querySelectorAll('.theme-dot'), x=>x.dataset.theme);
   if(typeof d.theme_color==='string' && keys.indexOf(d.theme_color)>=0) out.theme_color=d.theme_color;
   if(d.theme_light==='0' || d.theme_light==='1') out.theme_light=d.theme_light;
+  if(typeof d.theme_custom==='string' && (d.theme_custom==='' || _parseCustomTheme(d.theme_custom))) out.theme_custom=d.theme_custom;
   return out;
 }
 function applySyncPayload(d){
@@ -1120,6 +1138,7 @@ function applySyncPayload(d){
   if(c.playlist) LS.set('roku_playlist', JSON.stringify(c.playlist));
   if(c.theme_color) LS.set('roku_theme_color', c.theme_color);
   if(c.theme_light) LS.set('roku_theme_light', c.theme_light);
+  if(c.theme_custom!==undefined){ if(c.theme_custom) LS.set('roku_theme_custom', c.theme_custom); else LS.remove('roku_theme_custom'); }
   return c;
 }
 
@@ -1138,8 +1157,24 @@ function buildBackupJson(){
   });
   return JSON.stringify({app:BACKUP_APP, version:1, exportedAt:new Date().toISOString(), data}, null, 1);
 }
-function exportBackup(){
-  const json=buildBackupJson();
+// 壁紙の画像はIndexedDBにあるので、バックアップには画像を埋め込む(読み込み時に、起動処理がIndexedDBへ移し直す)
+async function _embedWallpapersInBackup(json){
+  const obj=JSON.parse(json);
+  const raw=obj.data && obj.data[STORAGE_KEY];
+  if(!raw) return json;
+  const c=JSON.parse(raw); let changed=false;
+  for(const w of (c.customWallpapers||[])){
+    if(w && typeof w.src==='string' && w.src.indexOf('idb:')===0){
+      try{ const rec=await wpDbGet(w.id); if(rec && rec.blob){ w.src=await _wpBlobToDataUrl(rec.blob); changed=true; } }catch(e){}
+    }
+  }
+  if(!changed) return json;
+  obj.data[STORAGE_KEY]=JSON.stringify(c);
+  return JSON.stringify(obj,null,1);
+}
+async function exportBackup(){
+  let json=buildBackupJson();
+  try{ json=await _embedWallpapersInBackup(json); }catch(e){}
   const n=Object.keys(JSON.parse(json).data).length;
   const d=new Date(), pad=x=>String(x).padStart(2,'0');
   const name='rokudoro-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
@@ -1161,6 +1196,7 @@ function sanitizeBackupData(obj){
       else if(k==='roku_todos') v=JSON.stringify(sanitizeTodosData(JSON.parse(v)));
       else if(k==='roku_theme_color'){ if(themeKeys.indexOf(v)<0) continue; }
       else if(k==='roku_theme_light'){ if(v!=='0' && v!=='1') continue; }
+      else if(k==='roku_theme_custom'){ if(!_parseCustomTheme(v)) continue; }
       else if(k===STORAGE_KEY){ const c=JSON.parse(v); if(!c || typeof c!=='object' || Array.isArray(c)) continue; }
     }catch(e){ continue; }
     total+=k.length+v.length;
@@ -1224,13 +1260,16 @@ function initBackupUi(){
   } catch(e){}
 })();
 
+// Music のデフォルトの動画。以前の既定(OLD_)は動画が削除されて再生できなくなったので、新しい動画に置き換えた。
+const DEFAULT_VIDEO_ID='rFZHOHl-L8A';
+const OLD_DEFAULT_VIDEO_ID='jfKfPfyJRdk', OLD_DEFAULT_VIDEO_TITLE='lofi hip hop radio 📚 relax/study';
 let savedConfig = LS.getJSON(STORAGE_KEY, null, 'object') || {};
 let config = {
   focusM: savedConfig.focusM||25, breakM: savedConfig.breakM||5, longM: savedConfig.longM||15, maxSets: savedConfig.maxSets||4,
   autoStart: savedConfig.autoStart||false, timeSync: savedConfig.timeSync||false,
-  alarmUrl: savedConfig.alarmUrl||systemSounds[0].url, alarmName: savedConfig.alarmName||systemSounds[0].name,
+  alarmUrl: _migrateAlarmUrl(savedConfig.alarmUrl)||systemSounds[0].url, alarmName: savedConfig.alarmName||systemSounds[0].name,
   alarmVol: savedConfig.alarmVol!==undefined?savedConfig.alarmVol:0.5,
-  currentVid: savedConfig.currentVid||'jfKfPfyJRdk', ytVol: savedConfig.ytVol||50,
+  currentVid: savedConfig.currentVid||DEFAULT_VIDEO_ID, ytVol: savedConfig.ytVol||50,
   timerMode: savedConfig.timerMode||'pomodoro', normalTimerInputVal: savedConfig.normalTimerInputVal||'10:00',
   ambientList: Array.isArray(savedConfig.ambientList) ? savedConfig.ambientList.filter(a=>a && typeof a==='object') : JSON.parse(JSON.stringify(DEFAULT_AMBIENT)),
   ambientVer: savedConfig.ambientVer||null,
@@ -1276,6 +1315,12 @@ let player;
 
 // setInterval 停止ヘルパー(共通)
 const alarmAudio=document.getElementById('alarmAudio');
+// Alarm フォルダのファイルが読み込めない時(まだ置いていない・消したなど)は、以前の外部サイトの音で代用する
+alarmAudio.addEventListener('error', ()=>{
+  const cur=alarmAudio.getAttribute('src');
+  const snd=systemSounds.find(x=>x.url===cur);
+  if(snd && snd.fallback){ alarmAudio.src=snd.fallback; alarmAudio.load(); }
+});
 alarmAudio.src=config.alarmUrl; alarmAudio.volume=config.alarmVol; alarmAudio.load();
 function playAlarm(){ alarmAudio.volume=config.alarmVol; alarmAudio.currentTime=0; alarmAudio.play(); }
 function preloadAlarm(u){ alarmAudio.src=u; alarmAudio.load(); }
@@ -1580,6 +1625,13 @@ let lpState = {
 };
 let _lpAudio = null;    // HTMLAudioElement（シーク・progress用）
 let _lpSeekTimer = null;
+// 秒数を「m:ss」(1時間以上は「h:mm:ss」)の文字列にする。長さが未確定(NaN・無限大)の時は「0:00」
+function _lpFmt(sec){
+  if(!isFinite(sec) || sec<0) sec=0;
+  sec=Math.floor(sec);
+  const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), r=sec%60;
+  return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}` : `${m}:${String(r).padStart(2,'0')}`;
+}
 
 function _lpShuffleOrder(){
   const arr=[...Array(LOCAL_TRACKS.length).keys()];
@@ -1607,6 +1659,7 @@ function switchPlayerMode(mode){
   document.getElementById('btnModeLocal').classList.toggle('active', !isYt);
   document.querySelector('.video-controls-panel .label').textContent = 'Vol';
   if(!isYt){ renderLocalTrackList(); _lpSyncButtons(); if(!_lpAudio) lpLoad(lpState.currentIdx,true); }
+  else ensureMusicPlayer();
 }
 
 function lpLoad(idx, autoplay){
@@ -1712,9 +1765,17 @@ function _lpSyncButtons(){
 // playlist: 各エントリ { id, title, type:'video'|'playlist', listId? }
 let playlist = (() => {
   const raw = LS.getJSON('roku_playlist', null, 'objarray');
-  if (!raw || !raw.length) return [{ id:'jfKfPfyJRdk', title:'lofi hip hop radio 📚 relax/study', type:'video' }];
-  return raw.map(v => ({ ...v, type: v.type || (v.listId ? 'playlist' : 'video') }));
+  // タイトルは空のまま作り、起動後に自動で取得する(repairPlaylistTitles)
+  if (!raw || !raw.length) return [{ id:DEFAULT_VIDEO_ID, title:'', type:'video' }];
+  // 以前の既定の動画(削除されて再生できない)が、手を加えずに残っている場合だけ、新しい既定の動画に置き換える。
+  // ユーザーが自分で追加した動画や、タイトルを変えたものには触れない。
+  return raw.map(v => (v && v.id===OLD_DEFAULT_VIDEO_ID && v.title===OLD_DEFAULT_VIDEO_TITLE && (v.type||'video')==='video')
+      ? { id:DEFAULT_VIDEO_ID, title:'', type:'video' }
+      : ({ ...v, type: v.type || (v.listId ? 'playlist' : 'video') }));
 })();
+
+// 選択中の動画が以前の既定のままで、その動画がもう一覧に無い(新しい既定に置き換えた)場合は、新しい既定を選ぶ
+if(config.currentVid===OLD_DEFAULT_VIDEO_ID && !playlist.some(v=>v.id===OLD_DEFAULT_VIDEO_ID)) config.currentVid=DEFAULT_VIDEO_ID;
 
 let ytPlViewB = false;
 let ytPlLoopMode = false;
@@ -1724,8 +1785,11 @@ let ytPlCache = {}; // listId -> [{id,title}]
 // 既存データでタイトルが'Playlist'のままになっているPLエントリを非同期で修復
 (async function repairPlaylistTitles(){
   const stale = playlist.filter(v=>v.type==='playlist'&&(v.title==='Playlist'||!v.title));
-  if(!stale.length) return;
   let changed=false;
+  // タイトルが空の動画(新しい既定の動画など)は、動画を追加する時と同じ方法でタイトルを取得する
+  for(const v of playlist.filter(v=>v.type==='video' && !v.title && /^[A-Za-z0-9_-]{11}$/.test(v.id))){
+    try{ const r=await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${v.id}`); const d=await r.json(); if(d.title){ v.title=d.title; changed=true; } }catch(e){}
+  }
   for(const v of stale){
     // fetchPlaylistTitle は addNewVideo の下で定義されるが、
     // ここでは直接APIを呼ぶ（関数宣言はホイスティングされない為）
@@ -1736,27 +1800,93 @@ let ytPlCache = {}; // listId -> [{id,title}]
       if(title){ v.title=title; changed=true; }
     }catch(e){}
   }
-  if(changed){ savePlaylist(); renderPlaylist(); }
+  if(changed){ savePlaylist(); renderPlaylist(); updateYtFacade(); }
 })();
 
-let ytTag = document.createElement('script');
-ytTag.src = 'https://www.youtube.com/iframe_api';
-document.head.appendChild(ytTag);
-
+// ── YouTube の読み込み ──
+// YouTube の部品(スクリプトと埋め込みプレイヤー)はメモリを多く使うので、必要になるまで読み込まない。
+//   ・Music カードが今のページにあって、YouTube モードの時 → ミュージック用のプレイヤーを作る
+//   ・YouTube の環境音(Ambient)が登録されている時 → 環境音用のプレイヤーを作る
+let _ytApiRequested=false, _ytApiReady=false;
+function loadYouTubeApi(){
+  if(_ytApiRequested) return;
+  _ytApiRequested=true;
+  const t=document.createElement('script');
+  t.src='https://www.youtube.com/iframe_api';
+  t.async=true;
+  t.onerror=()=>{ _ytApiRequested=false; _musicStartRequested=false; t.remove(); updateYtFacade(); };   // 通信に失敗した時は、次の機会にやり直せるようにする(仮の表示も元に戻す)
+  document.head.appendChild(t);
+}
+// ミュージック用のプレイヤーが必要か(Music カードがいまのページに表示されていて、YouTube モード)
+function musicPlayerWanted(){
+  const card=document.getElementById('widgetRoot_player'), panel=document.getElementById('ytPlayerPanel');
+  return !!(card && panel && card.closest('#pageWidgetsGrid') && panel.style.display!=='none');
+}
+// Music のプレイヤー(埋め込み)は、再生を押すまで作らない。作るまでは、仮の表示(サムネイルと再生ボタン)を出しておく。
+//   作る きっかけ: 仮の表示を押す / プレイリストの曲を選ぶ(playYouTube) / 再生リストの曲を押す(withMusicPlayer)
+let _musicStartRequested=false;
+const _musicAfterReady=[];
+function _ytFacadeVideoId(){
+  const ok=id=>typeof id==='string' && /^[A-Za-z0-9_-]{11}$/.test(id);
+  const cur=playlist.find(v=>v.id===config.currentVid);
+  if(cur && cur.type!=='playlist' && ok(cur.id)) return cur.id;
+  if(cur && cur.type==='playlist' && ytPlCache[cur.listId] && ytPlCache[cur.listId][0] && ok(ytPlCache[cur.listId][0].id)) return ytPlCache[cur.listId][0].id;
+  const first=playlist.find(v=>v.type!=='playlist' && ok(v.id));
+  return first?first.id:'';
+}
+function updateYtFacade(){
+  const f=document.getElementById('ytFacade');
+  if(!f) return;
+  const show=!player && musicPlayerWanted();
+  f.style.display=show?'flex':'none';
+  if(!show) return;
+  f.classList.toggle('loading',_musicStartRequested);
+  const vid=_ytFacadeVideoId();
+  if(f.dataset.vid!==vid){ f.dataset.vid=vid; f.style.backgroundImage=vid?`url("https://i.ytimg.com/vi/${vid}/hqdefault.jpg")`:'none'; }
+  const cur=playlist.find(v=>v.id===config.currentVid);
+  document.getElementById('ytFacadeTitle').textContent=_musicStartRequested?'YouTubeを読み込んでいます…':((cur&&(cur.title||cur.id))||'押すと再生します');
+  // 読み込みの準備が先に終わっていた場合は、ここで作る
+  if(_musicStartRequested && _ytApiReady && window.YT && window.YT.Player) _createMusicPlayer();
+}
+function ensureMusicPlayer(){ updateYtFacade(); }   // ページ表示・モード切り替えの時に呼ばれる(ここでは作らず、仮の表示だけ整える)
+function startMusicPlayer(){
+  if(player || _musicStartRequested || !musicPlayerWanted()) return;
+  _musicStartRequested=true;
+  updateYtFacade();
+  if(_ytApiReady && window.YT && window.YT.Player) _createMusicPlayer();
+  else loadYouTubeApi();
+}
+// プレイヤーの準備ができてから実行する(まだ無ければ、作ってから)
+function withMusicPlayer(fn){
+  if(player && typeof player.loadVideoById==='function'){ fn(); return; }
+  _musicAfterReady.push(fn);
+  startMusicPlayer();
+}
+// YouTube 側から、読み込みが終わった時に呼ばれる(名前は決まっている)
 function onYouTubeIframeAPIReady(){
+  _ytApiReady=true;
+  if(!player && _musicStartRequested && musicPlayerWanted()) _createMusicPlayer();
+  if(window._origYtReady) window._origYtReady();
+}
+
+function _createMusicPlayer(){
+  if(player) return;
   const cur   = playlist.find(v => v.id === config.currentVid);
   const isPl  = cur?.type === 'playlist' && !!cur?.listId;
   const initId = (!isPl && cur && /^[A-Za-z0-9_-]{11}$/.test(cur.id))
                  ? cur.id
-                 : (playlist.find(v => v.type==='video' && /^[A-Za-z0-9_-]{11}$/.test(v.id))?.id || 'jfKfPfyJRdk');
+                 : (playlist.find(v => v.type==='video' && /^[A-Za-z0-9_-]{11}$/.test(v.id))?.id || DEFAULT_VIDEO_ID);
   player = new YT.Player('player', {
     videoId: initId,
-    playerVars: { autoplay:0, playsinline:1, modestbranding:1, rel:0, iv_load_policy:3, origin:location.origin },
+    playerVars: { autoplay:1, playsinline:1, modestbranding:1, rel:0, iv_load_policy:3, origin:location.origin },
     events: {
       onReady(e){
         e.target.setVolume(config.ytVol);
         if(isPl) e.target.loadPlaylist({ listType:'playlist', list:cur.listId });
+        _musicStartRequested=false;
+        const fc=document.getElementById('ytFacade'); if(fc) fc.style.display='none';
         renderPlaylist();
+        _musicAfterReady.splice(0).forEach(fn=>{ try{ fn(); }catch(err){ console.warn('Music:',err); } });
       },
       onStateChange(e){
         // 再生中の動画が変わったらView Bのアクティブ表示を更新
@@ -1781,7 +1911,6 @@ function onYouTubeIframeAPIReady(){
       }
     }
   });
-  if(window._origYtReady) window._origYtReady();
 }
 
 function renderPlaylist(){
@@ -1852,7 +1981,11 @@ function playYouTube(vidId){
       labelEl.innerText = 'Playlist';
     }
   }
-  if(player){
+  if(player && typeof player.loadVideoById!=='function'){
+    _musicAfterReady.push(()=>playYouTube(vidId));   // プレイヤーを準備中なら、準備ができてから切り替える
+  } else if(!player){
+    startMusicPlayer();   // まだ作っていなければ、ここで作る(いま選んだ曲から再生される)
+  } else {
     try {
       // 切り替え時の一瞬の白/黒フラッシュを防ぐためカバーを被せる
       const wrapper=document.getElementById('ytPlayerWrapper');
@@ -1992,7 +2125,7 @@ function renderPlItems(items){
     div.onclick=()=>{
       // 動画IDで直接再生（インデックス不一致を回避）
       try{
-        player?.loadVideoById(item.id);
+        withMusicPlayer(()=>player.loadVideoById(item.id));
       }catch(e){}
       cont.querySelectorAll('.list-item').forEach(d=>d.classList.remove('active'));
       div.classList.add('active');
@@ -2036,8 +2169,11 @@ function getAudioCtx(){
   return _audioCtx;
 }
 
-// ローカル音源を fetch→decodeAudioData してバッファを返す（キャッシュあり）
+// ローカル音源を fetch→decodeAudioData してバッファを返す（鳴らしている間だけキャッシュ）
+// デコード済みのデータは大きい(ステレオ48kHzで1分あたり約23MB)ので、止めたら解放する(_releaseAmbBuf)。
+// 次に鳴らす時は、取得とデコードをやり直す(少し待つ)。
 const _ambBufCache={};
+function _releaseAmbBuf(src){ if(src) delete _ambBufCache[src]; }
 async function _fetchAmbBuf(src){
   if(_ambBufCache[src]) return _ambBufCache[src];
   const res=await fetch(src);
@@ -2077,19 +2213,47 @@ function initAmbientPlayers(){
       if(amb.playing){
         // 非同期でバッファ取得→再生
         _fetchAmbBuf(amb.src).then(buf=>{
-          // 他で既に再生開始済みなら重複しない
+          // 他で既に再生開始済みなら重複しない / 読み込み中に止められていたら、データを解放して終わり
           if(ambientPlayers[amb.id]) return;
+          const cur=config.ambientList.find(x=>x.id===amb.id);
+          if(!cur||!cur.playing){ _releaseAmbBuf(amb.src); return; }
           const p=_startWaLoop(buf, amb.vol/100);
           p.type='wa'; ambientPlayers[amb.id]=p;
         }).catch(err=>console.warn('Ambient load failed:',amb.src,err));
       }
     } else if(amb.type==='yt'){
-      const did='yt-amb-'+amb.id; const d=document.createElement('div'); d.id=did;
-      document.getElementById('ambientYoutubeHidden').appendChild(d);
-      if(window.YT&&window.YT.Player) createYtAmb(amb,did);
+      // YouTubeの環境音は、鳴らす時にだけプレイヤー(埋め込み)を作る。鳴らしていなければ何も作らない
+      clearTimeout(_ytAmbIdleTimers[amb.id]);
+      delete ambientPlayers[amb.id];
+      if(amb.playing) _startYtAmb(amb);
     }
   });
   renderAmbientUI();
+}
+// ── YouTube の環境音 ──
+// 1つにつき埋め込みプレイヤーが1つ必要でメモリを使うので、鳴らす時だけ作る。
+// 止めて一定時間(既定5分)たったら破棄する。短い一時停止なら、すぐ再開できる。
+const _YT_AMB_IDLE_MS=5*60*1000;
+const _ytAmbIdleTimers={};
+function _ytAmbDiv(id){
+  const did='yt-amb-'+id;
+  if(!document.getElementById(did)){ const d=document.createElement('div'); d.id=did; document.getElementById('ambientYoutubeHidden').appendChild(d); }
+  return did;
+}
+function _startYtAmb(amb){
+  if(ambientPlayers[amb.id]) return;
+  if(window.YT&&window.YT.Player) createYtAmb(amb,_ytAmbDiv(amb.id));
+  else loadYouTubeApi();   // 読み込みが終わると _origYtReady が、鳴らす設定のものにプレイヤーを作る
+}
+function _scheduleYtAmbRelease(id){
+  clearTimeout(_ytAmbIdleTimers[id]);
+  _ytAmbIdleTimers[id]=setTimeout(()=>{
+    const a=config.ambientList.find(x=>x.id===id);
+    if(!a||a.playing) return;
+    const p=ambientPlayers[id];
+    if(p){ try{ if(p.destroy) p.destroy(); }catch(e){} delete ambientPlayers[id]; }
+    const d=document.getElementById('yt-amb-'+id); if(d) d.remove();
+  }, _YT_AMB_IDLE_MS);
 }
 function createYtAmb(amb,divId){
   ambientPlayers[amb.id]=new YT.Player(divId,{
@@ -2100,7 +2264,7 @@ function createYtAmb(amb,divId){
 }
 window._origYtReady=function(){
   config.ambientList.forEach(amb=>{
-    if(amb.type==='yt'&&!ambientPlayers[amb.id]) createYtAmb(amb,'yt-amb-'+amb.id);
+    if(amb.type==='yt'&&amb.playing&&!ambientPlayers[amb.id]) createYtAmb(amb,_ytAmbDiv(amb.id));
   });
 };
 function renderAmbientUI(){
@@ -2133,16 +2297,25 @@ function toggleAmbPlay(id){
       // 既に再生中なら無視
       if(p) { renderAmbientUI(); return; }
       _fetchAmbBuf(a.src).then(buf=>{
-        if(!config.ambientList.find(x=>x.id===id)?.playing) return; // キャンセル済み
+        if(!config.ambientList.find(x=>x.id===id)?.playing){ _releaseAmbBuf(a.src); return; } // キャンセル済み(データも解放)
+        if(ambientPlayers[id]) return;
         const np=_startWaLoop(buf, a.vol/100);
         np.type='wa'; ambientPlayers[id]=np;
       }).catch(err=>console.warn('Ambient load failed:',err));
     } else {
       if(p?.stop) p.stop();
       delete ambientPlayers[id];
+      _releaseAmbBuf(a.src);   // 止めたら、デコード済みのデータを解放する
     }
-  } else if(a.type==='yt'&&p?.playVideo){
-    if(a.playing) p.playVideo(); else p.pauseVideo();
+  } else if(a.type==='yt'){
+    if(a.playing){
+      clearTimeout(_ytAmbIdleTimers[id]);
+      if(p){ if(p.playVideo) p.playVideo(); }   // 準備中なら、準備ができた時に鳴らす設定を見て再生される
+      else _startYtAmb(a);
+    } else {
+      if(p&&p.pauseVideo) p.pauseVideo();
+      _scheduleYtAmbRelease(id);
+    }
   }
   renderAmbientUI();
 }
@@ -2190,6 +2363,7 @@ function deleteAmb(id){
   config.ambientList=config.ambientList.filter(x=>x.id!==id); saveToStorage();
   const p=ambientPlayers[id];
   if(p){ if(p.stop) p.stop(); else if(p.destroy) p.destroy(); delete ambientPlayers[id]; }
+  clearTimeout(_ytAmbIdleTimers[id]); delete _ytAmbIdleTimers[id];
   if(a?.type==='localFile'&&a.src) URL.revokeObjectURL(a.src);
   if(a?.src) delete _ambBufCache[a.src];
   const div=document.getElementById('yt-amb-'+id); if(div) div.remove();
@@ -2334,35 +2508,191 @@ function closeTimerSettings(e){ if(!e||e.target===document.getElementById('timer
 // THEME
 // ════════════════════════════════════════════════════════════════
 let currentColorKey='dark', isLightMode=false;
-function applyColor(k){ currentColorKey=k; _applyTheme(); }
+// カスタムテーマ(カラーピッカーで選んだアクセントカラー)。null の時は、上の色の選択肢(プリセット)をそのまま使う
+let customTheme=null;
+function applyColor(k){ currentColorKey=k; customTheme=null; _applyTheme(); }
 function setLightMode(){ isLightMode=true; _applyTheme(); }
 function setDarkMode(){ isLightMode=false; _applyTheme(); }
-function _applyTheme(){
+
+// ── カスタムテーマの色づくり ──
+// アクセントカラーだけを選ぶと、背景・パネル・枠線・文字は「同じ色相に黒(ダーク)/白(ライト)を混ぜた色」を自動で作る。
+// 色合いは slate などのテーマに近くなる。灰色や白を選ぶと、色味のない従来の配色(真っ黒+白 / 薄いグレー)になる。
+const CT_DARK_BASE  ={bg:'#000000','panel':'#0a0a0a','border':'#222222','text-main':'#ffffff','text-dim':'#777777',
+                      surface:'#111111','surface-hover':'#1a1a1a',field:'#000000',track:'#222222',line:'#222222','ctrl-text':'#bbbbbb'};
+const CT_DARK_TINT  ={bg:[.30,.07],'panel':[.27,.105],'border':[.25,.18],'text-main':[.45,.92],'text-dim':[.16,.52],   // [彩度, 明るさ]
+                      surface:[.27,.135],'surface-hover':[.27,.17],field:[.30,.065],track:[.25,.18],line:[.25,.18],'ctrl-text':[.16,.72]};
+const CT_LIGHT_BASE ={bg:'#f0f0f0','panel':'#ffffff','border':'#d8d8d8','text-main':'#1a1a1a','text-dim':'#888888'};
+const CT_LIGHT_TINT ={bg:[.35,.93],'panel':[.45,.975],'border':[.32,.84],'text-main':[.40,.16],'text-dim':[.22,.47]};
+const CT_ROLES=['bg','panel','border','text-main','text-dim'];
+// ボタン・入力欄・スライダーの溝など、カードの中の部品の色(ダークの時に使う。ライトは既存の配色ルールが背景・枠線の色を使う)
+const CT_INNER=['surface','surface-hover','field','track','line','ctrl-text'];
+function _ctHexToRgb(h){ return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); }
+function _ctRgbToHex(c){ return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''); }
+function _ctRgbToHsl(c){
+  const r=c[0]/255,g=c[1]/255,b=c[2]/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2;
+  if(mx===mn) return [0,0,l];
+  const d=mx-mn, s=l>.5?d/(2-mx-mn):d/(mx+mn);
+  let h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;
+  return [h*60,s,l];
+}
+function _ctHslToRgb(h,s,l){
+  const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+  return [f(0)*255,f(8)*255,f(4)*255];
+}
+function _customThemeVars(accentHex, light){
+  const [h,s,l]=_ctRgbToHsl(_ctHexToRgb(accentHex));
+  // 灰色・白に近い色(彩度が低い色)を選んだ時は、その分だけ色味を弱める(完全な無彩色なら従来の配色と同じになる)
+  const t=Math.min(1,s/.35);
+  const base=light?CT_LIGHT_BASE:CT_DARK_BASE, tint=light?CT_LIGHT_TINT:CT_DARK_TINT;
+  const out={};
+  CT_ROLES.concat(light?[]:CT_INNER).forEach(r=>{
+    const a=_ctHexToRgb(base[r]), b=_ctHslToRgb(h,tint[r][0],tint[r][1]);
+    out[r]=_ctRgbToHex(a.map((v,i)=>v*(1-t)+b[i]*t));
+  });
+  if(light){   // ライトは、上で作った背景・枠線・補助文字の色をそのまま使う
+    out.surface=out.bg; out['surface-hover']=out.border; out.field=out.bg; out.track=out.border; out.line=out.border; out['ctrl-text']=out['text-dim'];
+  }
+  // アクセントは、背景に対して読めるよう明るさだけ範囲内に収める(ダーク: 明るめ / ライト: 暗め)
+  const al=light?Math.min(l,.5):Math.max(l,.56);
+  out.accent=_ctRgbToHex(_ctHslToRgb(h,s,al));
+  return out;
+}
+function _applyCustomTheme(){
+  const root=document.documentElement, names=CT_ROLES.concat(CT_INNER,['accent']);
+  if(!customTheme){ names.forEach(n=>root.style.removeProperty('--'+n)); root.style.removeProperty('--card-rgb'); return; }
+  const v=_customThemeVars(customTheme.accent, isLightMode);
+  names.forEach(n=>root.style.setProperty('--'+n, v[n]));
+  // 壁紙を設定している時のカードの背景(半透明)にも、パネルの色を使う
+  root.style.setProperty('--card-rgb', _ctHexToRgb(v.panel).join(','));
+}
+// 保存してある値が正しい形の時だけ使う
+function _parseCustomTheme(raw){
+  try{
+    const o=JSON.parse(raw);
+    if(o && typeof o.accent==='string' && /^#[0-9a-fA-F]{6}$/.test(o.accent))
+      return {accent:o.accent.toLowerCase()};   // 以前の試作で保存された strength(色味の強さ)があっても、使わない
+  }catch(e){}
+  return null;
+}
+function _syncThemeCustomUi(){
+  const pk=document.getElementById('themeCustomPicker'), row=document.getElementById('themeCustomRow');
+  if(!pk) return;
+  if(customTheme){ pk.value=customTheme.accent; }
+  else{
+    // プリセット使用中は、いま使われているアクセントカラーをピッカーに表示する
+    const c=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    if(/^#[0-9a-fA-F]{6}$/.test(c)) pk.value=c.toLowerCase();
+    else if(/^#[0-9a-fA-F]{3}$/.test(c)) pk.value='#'+c.slice(1).split('').map(x=>x+x).join('').toLowerCase();
+  }
+  if(row) row.classList.toggle('active', !!customTheme);
+}
+
+function _applyTheme(noSave){
   const root=document.documentElement;
-  const nm=isLightMode?(currentColorKey==='dark'?'light':`light-${currentColorKey}`):(currentColorKey==='dark'?null:currentColorKey);
+  // カスタムテーマ中は、色の選択肢(プリセット)ごとの個別の配色は使わず、ダーク/ライトの基本だけを使う
+  const nm=customTheme ? (isLightMode?'light':null)
+        : isLightMode?(currentColorKey==='dark'?'light':`light-${currentColorKey}`):(currentColorKey==='dark'?null:currentColorKey);
   if(nm) root.setAttribute('data-theme',nm); else root.removeAttribute('data-theme');
-  LS.set('roku_theme_color',currentColorKey); LS.set('roku_theme_light',isLightMode?'1':'0');
-  document.querySelectorAll('.theme-dot').forEach(d=>d.classList.toggle('active',d.dataset.theme===currentColorKey));
+  _applyCustomTheme();
+  if(!noSave){
+    LS.set('roku_theme_color',currentColorKey); LS.set('roku_theme_light',isLightMode?'1':'0');
+    if(customTheme) LS.set('roku_theme_custom',JSON.stringify(customTheme)); else LS.remove('roku_theme_custom');
+  }
+  document.querySelectorAll('.theme-dot').forEach(d=>d.classList.toggle('active',!customTheme && d.dataset.theme===currentColorKey));
+  _syncThemeCustomUi();
   const lb=document.getElementById('modeLightBtn'), db=document.getElementById('modeDarkBtn');
   if(lb&&db){
     lb.style.background=isLightMode?'var(--accent)':''; lb.style.color=isLightMode?'#fff':'var(--text-dim)';
     // Dark+無彩色はaccentが#fff(白)になるため、ボタン背景が白の場合は文字を黒にする
-    const accentIsWhite = !isLightMode && currentColorKey==='dark';
+    const accentIsWhite = !isLightMode && currentColorKey==='dark' && !customTheme;
     db.style.background=!isLightMode?'var(--accent)':''; db.style.color=!isLightMode?(accentIsWhite?'#000':'#fff'):'var(--text-dim)';
   }
 }
-function initTheme(){ currentColorKey=LS.get('roku_theme_color')||'dark'; isLightMode=LS.get('roku_theme_light')==='1'; _applyTheme(); }
+let _themeUiBound=false;
+function _bindThemeCustomUi(){
+  if(_themeUiBound) return;
+  const pk=document.getElementById('themeCustomPicker');
+  if(!pk) return;
+  _themeUiBound=true;
+  // ドラッグ中は画面の色だけ更新し、保存は確定した時(change)に行う
+  const live=()=>{ customTheme={accent:pk.value.toLowerCase()}; _applyTheme(true); };
+  const commit=()=>{ live(); _applyTheme(); };
+  pk.addEventListener('input',live); pk.addEventListener('change',commit);
+}
+function initTheme(){ currentColorKey=LS.get('roku_theme_color')||'dark'; isLightMode=LS.get('roku_theme_light')==='1'; customTheme=_parseCustomTheme(LS.get('roku_theme_custom')); _bindThemeCustomUi(); _applyTheme(); }
 
 // ════════════════════════════════════════════════════════════════
 // WALLPAPER
 // ════════════════════════════════════════════════════════════════
+// ── 任意の壁紙 ──
+// 画像の実体は、縮小してIndexedDBに保存する(設定データに入れると、設定を1つ変えるたびに画像ごと書き直すことになり、
+// 起動時の読み込みも重くなる)。設定(config)には、識別用の参照 'idb:<id>' と小さなサムネイルだけを持つ。
+// URLで指定した壁紙は、URLの文字列だけを保存する(従来どおり)。
+const WP_MAX_PX=1920, WP_JPEG_Q=0.85, WP_THUMB_W=160;
+function wpDbOpen(){
+  return new Promise((res,rej)=>{
+    if(typeof indexedDB==='undefined'){ rej(new Error('IndexedDB非対応')); return; }
+    const r=indexedDB.open('rokudoro_wallpapers',1);
+    r.onupgradeneeded=()=>{ r.result.createObjectStore('images',{keyPath:'id'}); };
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error);
+  });
+}
+async function wpDbRun(mode, fn){
+  const db=await wpDbOpen();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('images',mode);
+    const req=fn(tx.objectStore('images'));
+    tx.oncomplete=()=>{ db.close(); res(req&&req.result); };
+    tx.onerror=()=>{ db.close(); rej(tx.error); };
+    tx.onabort=()=>{ db.close(); rej(tx.error||new Error('abort')); };
+  });
+}
+const wpDbPut=rec=>wpDbRun('readwrite',st=>st.put(rec));
+const wpDbGet=id=>wpDbRun('readonly',st=>st.get(id));
+const wpDbDelete=id=>wpDbRun('readwrite',st=>st.delete(id));
+function _wpBlobToDataUrl(blob){
+  return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error); r.readAsDataURL(blob); });
+}
+async function _wpDecode(blob){
+  try{ return await createImageBitmap(blob,{imageOrientation:'from-image'}); }catch(e){}
+  try{ return await createImageBitmap(blob); }catch(e){}
+  // SVGなど createImageBitmap で読めないものは <img> で読む
+  const url=URL.createObjectURL(blob);
+  try{
+    return await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error('画像を読み込めませんでした')); im.src=url; });
+  } finally { setTimeout(()=>URL.revokeObjectURL(url),1000); }
+}
+// 画像を縮小(長辺 WP_MAX_PX まで)して保存用のBlobとサムネイルを作る。
+// GIF(動く壁紙)は動きを保つため、元のまま保存する。すでに小さい画像も、画質を落とさないよう元のまま。
+async function wpProcessBlob(blob){
+  const bmp=await _wpDecode(blob);
+  const w=bmp.width||bmp.naturalWidth, h=bmp.height||bmp.naturalHeight;
+  if(!w||!h) throw new Error('画像の大きさを取得できませんでした');
+  const draw=(maxPx)=>{
+    const sc=Math.min(1,maxPx/Math.max(w,h));
+    const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*sc)); c.height=Math.max(1,Math.round(h*sc));
+    const g=c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,c.width,c.height); g.drawImage(bmp,0,0,c.width,c.height);
+    return c;
+  };
+  const thumb=draw(WP_THUMB_W).toDataURL('image/jpeg',0.7);
+  let out=blob;
+  const keepOriginal = blob.type==='image/gif' || (Math.max(w,h)<=WP_MAX_PX && blob.size<=800*1024);
+  if(!keepOriginal){
+    out=await new Promise((res,rej)=>draw(WP_MAX_PX).toBlob(b=>b?res(b):rej(new Error('画像を変換できませんでした')),'image/jpeg',WP_JPEG_Q));
+    if(out.size>=blob.size && Math.max(w,h)<=WP_MAX_PX) out=blob;   // 変換して大きくなる場合は元のまま
+  }
+  if(bmp.close) try{ bmp.close(); }catch(e){}
+  return {blob:out, thumb};
+}
 function _renderCustomWpThumbs(){
   const row=document.getElementById('wpCustomRow'); if(!row) return;
   row.innerHTML='';
   config.customWallpapers.forEach((wp,i)=>{
     const wrap=document.createElement('div'); wrap.className='wp-custom-wrap';
     const img=document.createElement('img');
-    img.className='wp-thumb'; img.src=wp.src; img.alt='Custom '+(i+1);
+    // 設定画面には小さなサムネイルだけを表示する(元の大きな画像は読み込まない)
+    img.className='wp-thumb'; img.src=wp.thumb||(String(wp.src).indexOf('idb:')===0?'':wp.src); img.alt='Custom '+(i+1);
     img.dataset.wp='custom_'+wp.id;
     img.onclick=()=>setWallpaper('custom', wp.src, 'custom_'+wp.id);
     const del=document.createElement('button');
@@ -2371,17 +2701,28 @@ function _renderCustomWpThumbs(){
     wrap.append(img,del); row.appendChild(wrap);
   });
 }
+let _wpObjUrl=null, _wpApplySeq=0;
+function _setWpLayerImage(layer, url){
+  layer.style.backgroundImage=`url(${JSON.stringify(url)})`;
+}
 function _applyWallpaper(){
   const layer=document.getElementById('wallpaperLayer');
   if(!layer) return;
   const wp=config.wallpaper;
+  const seq=++_wpApplySeq;
   if(!wp){
     layer.style.backgroundImage='none';
     layer.style.opacity='0';
     document.body.classList.remove('has-wallpaper');
     document.documentElement.style.removeProperty('--card-opacity');
+    if(_wpObjUrl){ URL.revokeObjectURL(_wpObjUrl); _wpObjUrl=null; }
   } else {
-    layer.style.backgroundImage=`url(${JSON.stringify(wp)})`;
+    if(typeof wp==='string' && wp.indexOf('idb:')===0){
+      _applyStoredWallpaper(layer, wp.slice(4), seq);
+    } else {
+      _setWpLayerImage(layer, wp);
+      if(_wpObjUrl){ URL.revokeObjectURL(_wpObjUrl); _wpObjUrl=null; }
+    }
     layer.style.opacity='1';
     document.body.classList.add('has-wallpaper');
     const cardOpacity=(0.05+(config.wallpaperOpacity/100)*0.95).toFixed(2);
@@ -2395,6 +2736,27 @@ function _applyWallpaper(){
   if(sl) sl.value=config.wallpaperOpacity;
   if(vl) vl.textContent=config.wallpaperOpacity+'%';
 }
+// IndexedDBに保存した壁紙を、背景に表示する(表示する1枚だけをメモリに読み込む)
+async function _applyStoredWallpaper(layer, id, seq){
+  const entry=config.customWallpapers.find(w=>w.id===id);
+  // まだIndexedDBへ移していない(データURLのまま)場合は、それをそのまま表示しておく
+  if(entry && typeof entry.src==='string' && entry.src.indexOf('data:')===0){ _setWpLayerImage(layer, entry.src); return; }
+  let rec;
+  try{ rec=await wpDbGet(id); }
+  catch(e){ if(seq===_wpApplySeq) layer.style.backgroundImage='none'; return; }   // 読み出せなかった時は、設定を消さずに表示だけ見送る
+  if(seq!==_wpApplySeq) return;
+  if(!rec || !rec.blob){
+    // 画像が見つからない(ブラウザのデータ削除など)。参照を外して「なし」に戻す
+    config.customWallpapers=config.customWallpapers.filter(w=>w.id!==id);
+    if(config.wallpaperId==='custom_'+id){ config.wallpaper=null; config.wallpaperId=null; }
+    saveToStorage(); _renderCustomWpThumbs(); _applyWallpaper();
+    return;
+  }
+  const url=URL.createObjectURL(rec.blob);
+  _setWpLayerImage(layer, url);
+  if(_wpObjUrl) URL.revokeObjectURL(_wpObjUrl);
+  _wpObjUrl=url;
+}
 function setWallpaper(type, src, id){
   if(!type){ config.wallpaper=null; config.wallpaperId=null; }
   else { config.wallpaper=src; config.wallpaperId=id||null; }
@@ -2406,18 +2768,26 @@ function setWpOpacity(val){
   if(vl) vl.textContent=val+'%';
   saveToStorage(); _applyWallpaper();
 }
-function loadWpLocalFile(e){
-  const file=e.target.files[0]; if(!file) return;
-  const reader=new FileReader();
-  reader.onload=ev=>{
-    const id='wp_'+Date.now();
-    config.customWallpapers.push({id, src:ev.target.result});
-    saveToStorage();
-    _renderCustomWpThumbs();
-    setWallpaper('custom', ev.target.result, 'custom_'+id);
-  };
-  reader.readAsDataURL(file);
-  e.target.value='';
+async function loadWpLocalFile(e){
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  const id='wp_'+Date.now();
+  let processed;
+  try{ processed=await wpProcessBlob(file); }
+  catch(err){ showStorageWarning('画像を読み込めませんでした(対応していない形式の可能性があります)。'); return; }
+  try{
+    await wpDbPut({id, blob:processed.blob});
+    config.customWallpapers.push({id, src:'idb:'+id, thumb:processed.thumb});
+    saveToStorage(); _renderCustomWpThumbs();
+    setWallpaper('custom','idb:'+id,'custom_'+id);
+  }catch(err){
+    // IndexedDBが使えない環境では、縮小した画像を設定に入れる(従来の方式)
+    try{
+      const dataUrl=await _wpBlobToDataUrl(processed.blob);
+      config.customWallpapers.push({id, src:dataUrl, thumb:processed.thumb});
+      saveToStorage(); _renderCustomWpThumbs();
+      setWallpaper('custom',dataUrl,'custom_'+id);
+    }catch(e2){ showStorageWarning('壁紙を保存できませんでした。'); }
+  }
 }
 function loadWpUrl(){
   const url=document.getElementById('wpUrlInput').value.trim();
@@ -2432,12 +2802,32 @@ function loadWpUrl(){
 function deleteCustomWp(id){
   const idx=config.customWallpapers.findIndex(w=>w.id===id);
   if(idx===-1) return;
+  const wasStored=String(config.customWallpapers[idx].src).indexOf('idb:')===0;
   config.customWallpapers.splice(idx,1);
   // 削除した壁紙が現在選択中なら解除
   if(config.wallpaperId==='custom_'+id){ config.wallpaper=null; config.wallpaperId=null; }
   saveToStorage();
   _renderCustomWpThumbs();
   _applyWallpaper();
+  if(wasStored) wpDbDelete(id).catch(()=>{});
+}
+// 以前の版では、壁紙の画像を設定の中に(データURLとして)保存していた。縮小してIndexedDBへ移し、設定は軽くする。
+// 移せなかったものは、そのまま残す(壁紙が消えないように)。
+async function _migrateLegacyWallpapers(){
+  const targets=config.customWallpapers.filter(w=>w && typeof w.src==='string' && w.src.indexOf('data:')===0);
+  if(!targets.length) return;
+  let changed=false;
+  for(const w of targets){
+    try{
+      const blob=await (await fetch(w.src)).blob();
+      const r=await wpProcessBlob(blob);
+      await wpDbPut({id:w.id, blob:r.blob});
+      w.src='idb:'+w.id; w.thumb=r.thumb;       // IndexedDBに保存できてから、設定の中の画像を外す
+      if(config.wallpaperId==='custom_'+w.id) config.wallpaper='idb:'+w.id;
+      changed=true;
+    }catch(e){ /* 移せなかった壁紙は、そのまま残す */ }
+  }
+  if(changed){ saveToStorage(); _renderCustomWpThumbs(); _applyWallpaper(); }
 }
 function wpSwitchTab(tab){
   const isLocal=tab==='local';
@@ -2453,7 +2843,15 @@ function wpSwitchTab(tab){
     tu.style.borderColor=isLocal?'var(--border)':'var(--accent)';
   }
 }
-function initWallpaper(){ _renderCustomWpThumbs(); _applyWallpaper(); }
+function initWallpaper(){
+  // 内蔵の壁紙(cafe / desk / stars)は廃止した。選択したままだった場合は「なし」に戻す
+  // (画像ファイルが無くなっても、壁紙が読み込めない状態にならないように)
+  const id=String(config.wallpaperId||'');
+  const wasBuiltin=['cafe','desk','stars'].indexOf(id)>=0 || (!id.startsWith('custom_') && typeof config.wallpaper==='string' && /^wallpaper\//.test(config.wallpaper));
+  if(wasBuiltin){ config.wallpaper=null; config.wallpaperId=null; try{ saveToStorage(); }catch(e){} }
+  _renderCustomWpThumbs(); _applyWallpaper();
+  _migrateLegacyWallpapers();
+}
 
 // ════════════════════════════════════════════════════════════════
 // FLOAT WINDOWS
@@ -2510,26 +2908,23 @@ function toggleToolWin(key){
   const win=document.getElementById('toolWin_'+key);
   if(!t||!win) return;
   const willOpen=!win.classList.contains('open');
-  if(willOpen && !win.style.left){
-    // 初めて開く時の位置: Toolsカードの右隣(入らなければ左隣、それも無理なら中央)。ボタンを隠さないようにする
-    const w=Math.min(t.width, window.innerWidth*0.94), gap=12, pad=8;
-    const open=document.querySelectorAll('.tool-win.open').length*24;   // 複数開いた時は少しずつずらす
-    const card=document.getElementById('widgetRoot_toolbox');
-    const cr=(card && card.getBoundingClientRect().width>0) ? card.getBoundingClientRect() : null;
-    let left=Math.round((window.innerWidth-w)/2), top=90;
-    if(cr){
-      top=Math.max(pad, Math.round(cr.top));
-      if(cr.right+gap+w<=window.innerWidth-pad) left=Math.round(cr.right+gap);
-      else if(cr.left-gap-w>=pad) left=Math.round(cr.left-gap-w);
-      else if(cr.bottom+gap+240<window.innerHeight) top=Math.round(cr.bottom+gap);
-    }
-    win.style.left=Math.max(pad, Math.min(left+open, window.innerWidth-w-pad))+'px';
-    win.style.top=Math.max(pad, top+open)+'px';
-  }
+  const firstTime=willOpen && !win.style.left;
+  const alreadyOpen=document.querySelectorAll('.tool-win.open').length;
   toggleFloatWin('toolWin_'+key,'toolBtn_'+key);
   if(willOpen){
     bringToolWinToFront(win);
     if(key==='calendar') renderCalendar();
+  }
+  if(firstTime){
+    // 初めて開く時の位置: 画面の右側・縦は中央(開いたあとにウィンドウの大きさを測って決める)。
+    // 他のウィンドウが開いている時は、左下へ少しずつずらして重ねる
+    const pad=8, edge=24;
+    const vw=document.documentElement.clientWidth, vh=window.innerHeight;
+    const w=win.offsetWidth, h=win.offsetHeight;
+    const left=vw-w-edge-alreadyOpen*28;
+    const top=Math.round((vh-h)/2)+alreadyOpen*26;
+    win.style.left=Math.max(pad, Math.min(left, vw-w-pad))+'px';
+    win.style.top=Math.max(pad, Math.min(top, vh-h-pad))+'px';
   }
 }
 
@@ -2881,23 +3276,49 @@ function togglePanelCollapse(tid,oid){
 // URL SYNC
 // ════════════════════════════════════════════════════════════════
 let _syncUrl='';
-function buildSyncData(){ return { v:1, note:LS.get('roku_note')||'', todos:LS.getJSON('roku_todos', [], 'objarray'), playlist:LS.getJSON('roku_playlist', [], 'objarray'), theme_color:LS.get('roku_theme_color')||'dark', theme_light:LS.get('roku_theme_light')||'0' }; }
+function buildSyncData(){ return { v:1, note:LS.get('roku_note')||'', todos:LS.getJSON('roku_todos', [], 'objarray'), playlist:LS.getJSON('roku_playlist', [], 'objarray'), theme_color:LS.get('roku_theme_color')||'dark', theme_light:LS.get('roku_theme_light')||'0', theme_custom:LS.get('roku_theme_custom')||'' }; }
+// QRコード用ライブラリは、QRを作る時にだけ読み込む(起動時に読み込むと、表示の開始を遅らせ、メモリも使うため)
+let _qrLibPromise=null, _qrSeq=0;
+function loadQrLib(){
+  if(window.QRCode) return Promise.resolve();
+  if(_qrLibPromise) return _qrLibPromise;
+  _qrLibPromise=new Promise((resolve,reject)=>{
+    const t=document.createElement('script');
+    t.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    t.async=true;
+    t.onload=()=>resolve();
+    t.onerror=()=>{ _qrLibPromise=null; t.remove(); reject(new Error('QRライブラリを読み込めませんでした')); };   // 失敗しても、次はやり直せる
+    document.head.appendChild(t);
+  });
+  return _qrLibPromise;
+}
 function generateSyncQR(){
   const data=buildSyncData();
   _syncUrl=location.href.split('?')[0]+'?sync='+b64Enc(JSON.stringify(data));
   const box=document.getElementById('syncQrBox'), can=document.getElementById('syncQrCanvas');
-  can.innerHTML=''; box.style.display='block';
-  try{
-    if(typeof QRCode==='undefined') throw new Error('QRライブラリ未読込');
-    new QRCode(can,{text:_syncUrl,width:180,height:180,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
-  }catch(e){
-    // データが大きすぎてQRにできない場合や、ライブラリを読み込めなかった場合は、URLのコピーで共有してもらう
+  const seq=++_qrSeq;   // 続けて押された時に、QRが二重に作られないようにする
+  const note=(text)=>{
     can.innerHTML='';
     const msg=document.createElement('div');
     msg.style.cssText='font-size:10px;color:#333;max-width:220px;padding:4px;line-height:1.6;';
-    msg.textContent='データが大きいためQRコードにできません。下の「Copy URL」で共有してください。';
+    msg.textContent=text;
     can.appendChild(msg);
-  }
+  };
+  box.style.display='block';
+  note('QRコードを準備しています…');
+  loadQrLib().then(()=>{
+    if(seq!==_qrSeq) return;
+    can.innerHTML='';
+    try{
+      new QRCode(can,{text:_syncUrl,width:180,height:180,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
+    }catch(e){
+      // データが大きすぎてQRにできない場合は、URLのコピーで共有してもらう
+      note('データが大きいためQRコードにできません。下の「Copy URL」で共有してください。');
+    }
+  }).catch(()=>{
+    if(seq!==_qrSeq) return;
+    note('QRコード用の部品を読み込めませんでした(オフラインなど)。下の「Copy URL」で共有してください。');
+  });
 }
 function copySyncUrl(){
   if(!_syncUrl) return;
@@ -3755,6 +4176,7 @@ function renderPageWidgets(page){
       else moveNode(lane, n, ref);
     });
   });
+  ensureMusicPlayer();   // Music カードが表示されていれば、ここで YouTube を読み込む
 }
 
 // シングルトンウィジェット(player/timer各種/ambient/calc/calendar)を、実DOMノードごと現在のページへ「引っ越し」させて表示する
