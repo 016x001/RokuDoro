@@ -9,7 +9,7 @@
 const CACHE = 'rokudoro-v1';
 const AUDIO_CACHE = 'rokudoro-audio-v1';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './' + encodeURI('ファビコン_tip.png')];
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './fonts/IoskeleyMono-Regular-latin.woff2', './' + encodeURI('ファビコン_tip.png')];
 
 // 起動前に保存しておく音声。環境音は数MBになることがあるので、保存したくない場合は PRECACHE_AMBIENT を false にする
 // (その場合も、一度鳴らした環境音は保存され、次からオフラインで鳴る)。
