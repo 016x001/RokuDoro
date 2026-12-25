@@ -16,11 +16,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RokuDoro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preload" href="fonts/IoskeleyMono-Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-/* フォントは Ioskeley Mono Regular(SIL Open Font License 1.1。fonts/OFL.txt を参照)。ラテン文字と使用する記号の範囲だけに絞り、合字は除いたもの。
-   フォントのファイルが見つからない時は、下の monospace(OS標準の等幅フォント)で表示される */
-@font-face{font-family:'Ioskeley Mono';src:url('fonts/IoskeleyMono-Regular-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 /* ── テーマ変数 ── */
 :root{--bg:#000;--panel:#0a0a0a;--border:#222;--text-main:#fff;--text-dim:#777;--accent:#fff;--surface:#111;--surface-hover:#1a1a1a;--field:#000;--track:#222;--line:#222;--ctrl-text:#bbb}
 :root[data-theme="slate"]{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text-main:#e6edf3;--text-dim:#8b949e;--accent:#58a6ff}
@@ -70,8 +69,8 @@
 /* ── ベース ── */
 *{box-sizing:border-box}
 html{scrollbar-gutter:stable}  /* スクロールバーの有無で画面の幅が変わらないよう、スクロールバー分の場所を常に確保する */
-body{background-color:var(--bg);color:var(--text-main);font-family:'Ioskeley Mono',monospace;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;min-height:100vh;padding:15px}
-.pixel-font{font-family:'Ioskeley Mono',monospace;font-weight:400}
+body{background-color:var(--bg);color:var(--text-main);font-family:'Share Tech Mono',monospace;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;min-height:100vh;padding:15px}
+.pixel-font{font-family:'Share Tech Mono',monospace;font-weight:400}
 
 /* ── パネル ── */
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 22px 22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
@@ -88,11 +87,11 @@ body{background-color:var(--bg);color:var(--text-main);font-family:'Ioskeley Mon
 .btn-icon.main{background:var(--accent);color:#000;border:none;height:40px}
 .btn-icon:disabled{opacity:.2;cursor:not-allowed}
 .btn-icon:hover{background:var(--border);border-color:var(--border)}.btn-icon.main:hover{background:var(--accent);opacity:.85}
-.btn-phase{background:var(--surface);border:1px solid var(--border);color:var(--ctrl-text);border-radius:10px;padding:5px 11px;font-size:10px;cursor:pointer;text-transform:uppercase;font-weight:bold;transition:.2s;font-family:'Ioskeley Mono',monospace}
+.btn-phase{background:var(--surface);border:1px solid var(--border);color:var(--ctrl-text);border-radius:10px;padding:5px 11px;font-size:10px;cursor:pointer;text-transform:uppercase;font-weight:bold;transition:.2s;font-family:'Share Tech Mono',monospace}
 .btn-phase:hover{border-color:var(--accent);color:var(--text-main)}
 .btn-phase.active{background:var(--accent);color:#000;border-color:var(--accent)}
 .btn-phase:disabled{opacity:.25;cursor:not-allowed;pointer-events:none}
-.tool-btn{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);font-size:10px;padding:4px 10px;cursor:pointer;font-family:'Ioskeley Mono',monospace;font-weight:bold;transition:.2s;display:flex;align-items:center;gap:5px}
+.tool-btn{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);font-size:10px;padding:4px 10px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-weight:bold;transition:.2s;display:flex;align-items:center;gap:5px}
 .tool-btn:hover{background:var(--border);color:var(--text-main);border-color:var(--border)}.tool-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .panel-collapse-btn{background:transparent;border:none;color:var(--text-main);cursor:pointer;padding:0;line-height:1;transition:.2s;display:flex;align-items:center}
 .panel-collapse-btn:hover{color:var(--text-main);background:var(--border);border-radius:6px}
@@ -112,7 +111,7 @@ body{background-color:var(--bg);color:var(--text-main);font-family:'Ioskeley Mon
 input[type="range"]{width:100%;height:6px;appearance:none;background:var(--track);border-radius:3px;outline:none;margin:8px 0}
 input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:#fff;border-radius:50%;border:3px solid var(--field);cursor:pointer}
 input[type="text"]{background:var(--field);border:1px solid var(--border);border-radius:10px;color:#fff;padding:8px 12px;font-size:11px;outline:none;flex:1;min-width:0;height:32px}
-textarea{width:100%;height:100%;background:transparent;border:none;color:#ccc;resize:none;font-size:15px;outline:none;line-height:1.6;font-family:'Ioskeley Mono',monospace}
+textarea{width:100%;height:100%;background:transparent;border:none;color:#ccc;resize:none;font-size:15px;outline:none;line-height:1.6;font-family:'Share Tech Mono',monospace}
 
 /* ── タイマー ── */
 .timer-container{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0}
@@ -127,7 +126,7 @@ textarea{width:100%;height:100%;background:transparent;border:none;color:#ccc;re
 .phase-switch-group{display:flex;gap:8px;justify-content:center;margin:8px 0 0 0}
 .timer-header-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:0}
 .timer-tabs{display:flex;gap:6px;justify-content:center;background:var(--surface);border-radius:10px;padding:3px;width:100%}
-.timer-tab{flex:1;background:transparent;border:none;color:var(--text-dim);padding:7px;border-radius:7px;font-family:'Ioskeley Mono',monospace;font-size:10px;cursor:pointer;transition:.2s;font-weight:bold}
+.timer-tab{flex:1;background:transparent;border:none;color:var(--text-dim);padding:7px;border-radius:7px;font-family:'Share Tech Mono',monospace;font-size:10px;cursor:pointer;transition:.2s;font-weight:bold}
 .timer-tab:hover{color:var(--text-main)}.timer-tab.active{background:var(--track);color:var(--text-main)}
 .controls{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:7px;margin:0;padding:0}
 .controls .btn-icon:not(.main){background:var(--surface)}
@@ -157,7 +156,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .setting-value-text{font-size:18px;color:var(--text-main)}
 .mode-toggle-wrap{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .mode-toggle-label{font-size:10px;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;font-weight:900;flex:1}
-.mode-toggle-btn{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:10px;color:var(--text-dim);cursor:pointer;font-family:'Ioskeley Mono',monospace;font-weight:bold;transition:.2s;white-space:nowrap}
+.mode-toggle-btn{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:10px;color:var(--text-dim);cursor:pointer;font-family:'Share Tech Mono',monospace;font-weight:bold;transition:.2s;white-space:nowrap}
 .mode-toggle-btn:hover{color:var(--text-main);border-color:var(--text-dim)}
 .theme-picker{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .theme-dot{width:14px;height:14px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.2s;flex-shrink:0}
@@ -168,7 +167,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 
 
 /* ── URL Sync ── */
-.search-add-btn{background:var(--accent);color:var(--bg);border:none;border-radius:8px;padding:8px 0;font-size:11px;font-family:'Ioskeley Mono',monospace;font-weight:bold;cursor:pointer;width:100%;margin-top:6px;transition:.2s}
+.search-add-btn{background:var(--accent);color:var(--bg);border:none;border-radius:8px;padding:8px 0;font-size:11px;font-family:'Share Tech Mono',monospace;font-weight:bold;cursor:pointer;width:100%;margin-top:6px;transition:.2s}
 .search-add-btn:hover{opacity:.85}
 .search-hint{font-size:10px;color:var(--text-dim);margin-top:6px;line-height:1.5}
 
@@ -177,13 +176,13 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .float-win.open{display:flex}
 .float-win-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 8px;cursor:grab;user-select:none;border-bottom:1px solid var(--border);flex-shrink:0}
 .float-win-header:active{cursor:grabbing}
-.float-win-title{font-size:10px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;font-weight:900;font-family:'Ioskeley Mono',monospace}
+.float-win-title{font-size:10px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;font-weight:900;font-family:'Share Tech Mono',monospace}
 .float-win-close{background:transparent;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;padding:0 2px;line-height:1;transition:.15s}
 .float-win-close:hover{color:var(--text-main)}
 .float-win-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
 /* ── ツールボックス(Timer / Stopwatch / Calendar / Calculator を開くボタンと、そのウィンドウ) ── */
 .toolbox-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.tool-launch-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:11px;padding:12px 8px;color:var(--text-main);font-family:'Ioskeley Mono',monospace;font-size:12px;font-weight:bold;letter-spacing:.5px;cursor:pointer;transition:.2s}
+.tool-launch-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:11px;padding:12px 8px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-size:12px;font-weight:bold;letter-spacing:.5px;cursor:pointer;transition:.2s}
 .tool-launch-btn:hover{border-color:var(--text-dim)}
 .tool-launch-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .tool-win{z-index:150;max-height:calc(100vh - 16px)}
@@ -192,11 +191,11 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 
 /* ── 電卓 ── */
 #calcWin{width:280px}
-.calc-display{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 16px;text-align:right;font-family:'Ioskeley Mono',monospace;word-break:break-all}
+.calc-display{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 16px;text-align:right;font-family:'Share Tech Mono',monospace;word-break:break-all}
 .calc-sub{font-size:13px;color:var(--text-dim);min-height:18px}
 #calcMain{font-size:36px;color:var(--text-main);line-height:1.2}
 .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.calc-btn{background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text-main);font-family:'Ioskeley Mono',monospace;font-size:15px;padding:12px 0;cursor:pointer;transition:.15s}
+.calc-btn{background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-size:15px;padding:12px 0;cursor:pointer;transition:.15s}
 .calc-btn:hover{background:var(--border);color:var(--text-main)}
 .calc-btn.op{color:var(--accent);background:var(--panel)}.calc-btn.eq{background:var(--accent);color:var(--bg)}.calc-btn.eq:hover{opacity:.85}
 .calc-btn.clr{color:#ff6b6b}.calc-btn.span2{grid-column:span 2}
@@ -204,12 +203,12 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 /* ── カレンダー ── */
 #calWin{width:340px}
 .cal-header{display:flex;justify-content:space-between;align-items:center}
-.cal-title{font-size:15px;color:var(--text-main);font-family:'Ioskeley Mono',monospace;font-weight:bold}
-.cal-nav{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-main);font-size:16px;cursor:pointer;padding:5px 13px;font-family:'Ioskeley Mono',monospace;transition:.15s}
+.cal-title{font-size:15px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-weight:bold}
+.cal-nav{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-main);font-size:16px;cursor:pointer;padding:5px 13px;font-family:'Share Tech Mono',monospace;transition:.15s}
 .cal-nav:hover{color:var(--text-main);border-color:var(--text-dim);background:var(--border)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal-day-label{font-size:11px;color:var(--text-dim);padding:5px 0;font-family:'Ioskeley Mono',monospace}
-.cal-day{font-size:14px;color:var(--text-main);padding:9px 3px;border-radius:8px;cursor:default;font-family:'Ioskeley Mono',monospace}
+.cal-day-label{font-size:11px;color:var(--text-dim);padding:5px 0;font-family:'Share Tech Mono',monospace}
+.cal-day{font-size:14px;color:var(--text-main);padding:9px 3px;border-radius:8px;cursor:default;font-family:'Share Tech Mono',monospace}
 .cal-day.today{background:var(--accent);color:var(--bg);font-weight:bold}
 .cal-day.other-month{color:var(--border)}
 
@@ -306,7 +305,7 @@ input:checked+.slider-round:before{transform:translateX(12px);background-color:#
 .item-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;font-weight:bold}
 
 /* ── YT Playlist ── */
-.ytpl-btn{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);font-size:10px;font-family:'Ioskeley Mono',monospace;font-weight:bold;padding:4px 10px;cursor:pointer;transition:none;display:flex;align-items:center;gap:5px}
+.ytpl-btn{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);font-size:10px;font-family:'Share Tech Mono',monospace;font-weight:bold;padding:4px 10px;cursor:pointer;transition:none;display:flex;align-items:center;gap:5px}
 .ytpl-btn:hover:not(:disabled){background:var(--border);border-color:var(--border);color:var(--text-main)}
 .ytpl-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent);transition:none}
 .ytpl-btn.active:hover{border-color:var(--accent)}
@@ -327,7 +326,7 @@ details{background:var(--surface);border-radius:12px;padding:5px 12px;margin-top
 summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outline:none;list-style:none}
 .sound-opt{padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--text-dim);font-size:12px}
 
-.favicon-fallback{width:18px;height:18px;border-radius:3px;background:#333;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text-dim);font-family:'Ioskeley Mono',monospace;font-weight:bold}
+.favicon-fallback{width:18px;height:18px;border-radius:3px;background:#333;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-weight:bold}
 
 /* ── ヘッダー(時計・ページタブ・アクション) ── */
 .app-header{position:sticky;top:0;z-index:80;width:calc(100% + 30px);margin:-15px -15px 14px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;justify-content:center;box-sizing:border-box}
@@ -339,7 +338,7 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .header-pages.fade-right{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
 .header-pages.fade-left.fade-right{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
 .header-pages::-webkit-scrollbar{display:none}
-.page-tab-btn{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:11px;padding:6px 11px;color:var(--text-dim);font-family:'Ioskeley Mono',monospace;font-size:12px;font-weight:bold;letter-spacing:.5px;cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0}
+.page-tab-btn{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:11px;padding:6px 11px;color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:12px;font-weight:bold;letter-spacing:.5px;cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0}
 .page-tab-btn:hover{border-color:var(--text-dim);color:var(--text-main)}
 .page-tab-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .page-tab-btn svg{width:14px;height:14px;flex-shrink:0}
@@ -366,7 +365,7 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .page-manage-row .page-name-edit:focus{background:var(--track);border-radius:5px;padding:2px 5px}
 .page-del-btn{background:transparent;border:none;color:#555;font-size:14px;cursor:pointer;padding:0 2px;transition:.15s;flex-shrink:0}
 .page-del-btn:hover{color:#ff4444}
-.widget-pick-btn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text-main);font-family:'Ioskeley Mono',monospace;font-size:13px;font-weight:bold;padding:12px 14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.widget-pick-btn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text-main);font-family:'Share Tech Mono',monospace;font-size:13px;font-weight:bold;padding:12px 14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .widget-pick-btn:hover{border-color:var(--accent);background:var(--surface-hover)}
 .widget-genres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 12px;align-items:start}
 .widget-genre-title{font-size:10px;color:var(--text-main);letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
@@ -386,14 +385,6 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .page-widget-head:active{cursor:grabbing}
 .page-widget-head .label{margin:0;flex:1;color:var(--text-main)}
 .page-widget-card textarea{min-height:180px;height:180px}
-/* メモ帳の高さ: ヘッダーのレギュラー/ワイド切り替えボタンと、下の隅のドラッグ用つまみ */
-.widget-size-btn{background:transparent;border:none;color:var(--text-main);width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:6px;flex-shrink:0;transition:background-color .15s,color .15s}
-.widget-size-btn svg{width:14px;height:14px}
-.widget-size-btn:hover{background:var(--border)}
-.widget-size-btn.active{color:var(--accent)}
-.note-resize-grip{position:absolute;right:8px;bottom:5px;width:26px;height:14px;cursor:ns-resize;touch-action:none;opacity:.45;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
-.note-resize-grip::before,.note-resize-grip::after{content:"";width:16px;height:2px;border-radius:2px;background:var(--text-dim)}
-.note-resize-grip:hover{opacity:1}
 .page-widget-card .todo-list{max-height:260px;min-height:60px;overflow-y:auto}
 .page-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 20px;color:var(--text-dim);border:1px dashed var(--border);border-radius:10px;width:100%}
 .page-empty-state svg{opacity:.5}
@@ -437,11 +428,11 @@ summary{cursor:pointer;font-size:13px;color:var(--text-main);padding:8px 0;outli
 .shortcut-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:none;align-items:center;justify-content:center}
 .shortcut-overlay.open{display:flex}
 .shortcut-box{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:28px 36px;min-width:320px}
-.shortcut-box h3{margin:0 0 18px;font-size:12px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;font-family:'Ioskeley Mono',monospace}
+.shortcut-box h3{margin:0 0 18px;font-size:12px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;font-family:'Share Tech Mono',monospace}
 .shortcut-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);gap:24px}
 .shortcut-row:last-child{border-bottom:none}
-.shortcut-key{background:var(--track);border:1px solid #444;border-radius:6px;padding:3px 9px;font-size:12px;font-family:'Ioskeley Mono',monospace;color:var(--text-main);white-space:nowrap}
-.shortcut-desc{font-size:12px;color:var(--text-dim);font-family:'Ioskeley Mono',monospace}
+.shortcut-key{background:var(--track);border:1px solid #444;border-radius:6px;padding:3px 9px;font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--text-main);white-space:nowrap}
+.shortcut-desc{font-size:12px;color:var(--text-dim);font-family:'Share Tech Mono',monospace}
 
 /* ── フッター ── */
 /* ── クレジット/お問い合わせ画面 ── */
@@ -476,7 +467,7 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
 .wp-thumb{width:52px;height:36px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:.2s;flex-shrink:0;}
 .wp-thumb:hover{transform:scale(1.08);}
 .wp-thumb.active{border-color:var(--accent);}
-.wp-none-btn{width:52px;height:36px;border-radius:8px;border:2px solid var(--border);background:var(--panel);color:var(--text-dim);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;font-family:'Ioskeley Mono',monospace;}
+.wp-none-btn{width:52px;height:36px;border-radius:8px;border:2px solid var(--border);background:var(--panel);color:var(--text-dim);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;font-family:'Share Tech Mono',monospace;}
 .wp-none-btn:hover,.wp-none-btn.active{border-color:var(--accent);color:var(--text-main);}
 .wp-custom-wrap{position:relative;display:inline-flex;flex-shrink:0;}
 .wp-del-btn{position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:#e55;color:#fff;border:none;font-size:10px;line-height:16px;text-align:center;cursor:pointer;display:none;padding:0;z-index:2;}
@@ -505,7 +496,7 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
     if(!document.body) return;
     var panel=document.getElementById('bootErrorPanel');
     if(!panel){
-      panel=el('div','position:fixed;bottom:12px;left:12px;right:12px;z-index:100000;max-width:640px;margin:0 auto;background:var(--panel,#111);color:var(--text-main,#eee);border:1px solid var(--accent,#fa0);border-radius:12px;padding:14px 16px;font:12px/1.7 "Ioskeley Mono",monospace;box-shadow:0 12px 40px rgba(0,0,0,.5);');
+      panel=el('div','position:fixed;bottom:12px;left:12px;right:12px;z-index:100000;max-width:640px;margin:0 auto;background:var(--panel,#111);color:var(--text-main,#eee);border:1px solid var(--accent,#fa0);border-radius:12px;padding:14px 16px;font:12px/1.7 "Share Tech Mono",monospace;box-shadow:0 12px 40px rgba(0,0,0,.5);');
       panel.id='bootErrorPanel'; panel.setAttribute('role','alert');
       var title=el('div','font-weight:bold;margin-bottom:6px;'); title.id='bootErrorTitle'; panel.appendChild(title);
       panel.appendChild(el('div','margin-bottom:8px;','保存されているデータの一部が、この版で読み取れない形になっている可能性があります。下のボタンで、データを書き出して退避し、問題のある項目だけを削除して直せます。'));
@@ -580,7 +571,7 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
     <!-- ローカル音楽プレイヤー -->
     <div id="localPlayerPanel" class="panel yt-player-panel" style="display:none;padding:20px 24px;overflow:hidden;border-radius:10px;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:16/9;gap:10px;position:relative;">
       <div id="lpAlbumArt" style="font-size:42px;line-height:1;">🎵</div>
-      <div id="lpTitle" style="font-size:13px;font-weight:bold;color:var(--text-main);text-align:center;letter-spacing:1px;font-family:'Ioskeley Mono',monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</div>
+      <div id="lpTitle" style="font-size:13px;font-weight:bold;color:var(--text-main);text-align:center;letter-spacing:1px;font-family:'Share Tech Mono',monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</div>
       <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-top:4px;width:100%;">
         <button onclick="lpPrev()" class="btn-icon" style="width:60px;height:44px;flex-shrink:0;" title="Prev">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
@@ -594,9 +585,9 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
         </button>
       </div>
       <div style="width:100%;display:flex;align-items:center;gap:8px;">
-        <span id="lpCurrent" style="font-size:10px;color:var(--text-dim);font-family:'Ioskeley Mono',monospace;width:32px;text-align:right;">0:00</span>
+        <span id="lpCurrent" style="font-size:10px;color:var(--text-dim);font-family:'Share Tech Mono',monospace;width:32px;text-align:right;">0:00</span>
         <input type="range" id="lpSeek" min="0" max="100" value="0" style="flex:1;" oninput="lpSeek(this.value)">
-        <span id="lpDuration" style="font-size:10px;color:var(--text-dim);font-family:'Ioskeley Mono',monospace;width:32px;">0:00</span>
+        <span id="lpDuration" style="font-size:10px;color:var(--text-dim);font-family:'Share Tech Mono',monospace;width:32px;">0:00</span>
       </div>
     </div>
     <div class="video-controls-panel">
@@ -889,17 +880,17 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
       <input type="range" id="wpOpacitySlider" min="0" max="100" value="50" oninput="setWpOpacity(this.value)">
       <!-- ローカル / URL 切り替え -->
       <div style="display:flex;gap:6px;margin-top:10px;">
-        <button id="wpTabLocal" onclick="wpSwitchTab('local')" style="flex:1;padding:6px 0;font-size:10px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#000;font-family:'Ioskeley Mono',monospace;cursor:pointer;">📁 Local</button>
-        <button id="wpTabUrl"   onclick="wpSwitchTab('url')"   style="flex:1;padding:6px 0;font-size:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:'Ioskeley Mono',monospace;cursor:pointer;">🔗 URL</button>
+        <button id="wpTabLocal" onclick="wpSwitchTab('local')" style="flex:1;padding:6px 0;font-size:10px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#000;font-family:'Share Tech Mono',monospace;cursor:pointer;">📁 Local</button>
+        <button id="wpTabUrl"   onclick="wpSwitchTab('url')"   style="flex:1;padding:6px 0;font-size:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:'Share Tech Mono',monospace;cursor:pointer;">🔗 URL</button>
       </div>
       <div id="wpLocalArea" style="margin-top:8px;">
         <input type="file" id="wpLocalFileInput" accept="image/*,.gif" style="display:none;" onchange="loadWpLocalFile(event)">
-        <button onclick="document.getElementById('wpLocalFileInput').click()" style="width:100%;padding:8px 0;font-size:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:'Ioskeley Mono',monospace;cursor:pointer;">📂 Choose File (jpg / png / gif …)</button>
+        <button onclick="document.getElementById('wpLocalFileInput').click()" style="width:100%;padding:8px 0;font-size:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:'Share Tech Mono',monospace;cursor:pointer;">📂 Choose File (jpg / png / gif …)</button>
       </div>
       <div id="wpUrlArea" style="display:none;margin-top:8px;">
         <div style="display:flex;gap:6px;">
           <input type="text" id="wpUrlInput" placeholder="https://example.com/image.jpg" style="flex:1;font-size:10px;height:32px;">
-          <button onclick="loadWpUrl()" style="height:32px;padding:0 10px;background:#333;color:var(--text-main);border:1px solid #555;border-radius:8px;font-size:10px;font-family:'Ioskeley Mono',monospace;cursor:pointer;">Set</button>
+          <button onclick="loadWpUrl()" style="height:32px;padding:0 10px;background:#333;color:var(--text-main);border:1px solid #555;border-radius:8px;font-size:10px;font-family:'Share Tech Mono',monospace;cursor:pointer;">Set</button>
         </div>
       </div>
     </div>
@@ -916,7 +907,7 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
       </div>
       <div style="display:flex;gap:6px;align-items:center;">
         <input type="text" id="syncUrlInput" placeholder="Sync URLを貼り付け..." style="flex:1;font-size:10px;height:32px;">
-        <button onclick="loadSyncUrl()" style="height:32px;padding:0 10px;background:var(--panel);color:var(--text-main);border:1px solid var(--border);border-radius:8px;font-size:10px;font-family:'Ioskeley Mono',monospace;font-weight:bold;cursor:pointer;white-space:nowrap;flex-shrink:0;">📥 Load</button>
+        <button onclick="loadSyncUrl()" style="height:32px;padding:0 10px;background:var(--panel);color:var(--text-main);border:1px solid var(--border);border-radius:8px;font-size:10px;font-family:'Share Tech Mono',monospace;font-weight:bold;cursor:pointer;white-space:nowrap;flex-shrink:0;">📥 Load</button>
       </div>
       <div class="search-hint" style="margin-top:6px;">QRをスマホで読み取るかURLをアドレスバーに貼るだけで同期</div>
     </div>
@@ -943,7 +934,7 @@ body.has-wallpaper #widgetRoot_player .dock-widget-titlebar{
         <button class="btn-phase startup-mode-btn" data-mode="last" style="width:100%;text-align:left;padding:9px 12px;" onclick="setStartupMode('last')">前回開いていたページ</button>
         <button class="btn-phase startup-mode-btn" data-mode="specific" style="width:100%;text-align:left;padding:9px 12px;" onclick="setStartupMode('specific')">指定したページ</button>
       </div>
-      <select id="startupSpecificPageSelect" style="width:100%;margin-top:8px;display:none;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text-main);padding:8px 10px;font-family:'Ioskeley Mono',monospace;font-size:11px;" onchange="setStartupSpecificPage(this.value)"></select>
+      <select id="startupSpecificPageSelect" style="width:100%;margin-top:8px;display:none;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text-main);padding:8px 10px;font-family:'Share Tech Mono',monospace;font-size:11px;" onchange="setStartupSpecificPage(this.value)"></select>
     </div>
   </div>
 </div>
@@ -1835,9 +1826,6 @@ function musicPlayerWanted(){
 //   作る きっかけ: 仮の表示を押す / プレイリストの曲を選ぶ(playYouTube) / 再生リストの曲を押す(withMusicPlayer)
 let _musicStartRequested=false;
 const _musicAfterReady=[];
-// 仮の表示(押すまでプレイヤーを作らない方式)を使うか。false の時は、以前の動き:
-// Music カードが表示されていれば、起動時にプレイヤーを作る(再生はしない)。再生は、YouTube の再生ボタンか、一覧から曲を選んで始める。
-const MUSIC_FACADE=false;
 function _ytFacadeVideoId(){
   const ok=id=>typeof id==='string' && /^[A-Za-z0-9_-]{11}$/.test(id);
   const cur=playlist.find(v=>v.id===config.currentVid);
@@ -1849,7 +1837,7 @@ function _ytFacadeVideoId(){
 function updateYtFacade(){
   const f=document.getElementById('ytFacade');
   if(!f) return;
-  const show=MUSIC_FACADE && !player && musicPlayerWanted();
+  const show=!player && musicPlayerWanted();
   f.style.display=show?'flex':'none';
   if(!show) return;
   f.classList.toggle('loading',_musicStartRequested);
@@ -1860,16 +1848,7 @@ function updateYtFacade(){
   // 読み込みの準備が先に終わっていた場合は、ここで作る
   if(_musicStartRequested && _ytApiReady && window.YT && window.YT.Player) _createMusicPlayer();
 }
-// ページ表示・モード切り替えの時に呼ばれる。動画リストを描き、Music カードが表示されていればプレイヤーを作る(仮の表示を使う設定の時は作らない)
-// (動画リストは、保存してあるタイトルから描くので、YouTubeに接続していなくても表示できる)
-function ensureMusicPlayer(){
-  renderPlaylist();
-  if(!MUSIC_FACADE && !player && musicPlayerWanted()){
-    if(_ytApiReady && window.YT && window.YT.Player) _createMusicPlayer();
-    else loadYouTubeApi();
-  }
-  updateYtFacade();
-}
+function ensureMusicPlayer(){ updateYtFacade(); }   // ページ表示・モード切り替えの時に呼ばれる(ここでは作らず、仮の表示だけ整える)
 function startMusicPlayer(){
   if(player || _musicStartRequested || !musicPlayerWanted()) return;
   _musicStartRequested=true;
@@ -1886,7 +1865,7 @@ function withMusicPlayer(fn){
 // YouTube 側から、読み込みが終わった時に呼ばれる(名前は決まっている)
 function onYouTubeIframeAPIReady(){
   _ytApiReady=true;
-  if(!player && (_musicStartRequested || !MUSIC_FACADE) && musicPlayerWanted()) _createMusicPlayer();
+  if(!player && _musicStartRequested && musicPlayerWanted()) _createMusicPlayer();
   if(window._origYtReady) window._origYtReady();
 }
 
@@ -1899,7 +1878,7 @@ function _createMusicPlayer(){
                  : (playlist.find(v => v.type==='video' && /^[A-Za-z0-9_-]{11}$/.test(v.id))?.id || DEFAULT_VIDEO_ID);
   player = new YT.Player('player', {
     videoId: initId,
-    playerVars: { autoplay:(_musicStartRequested?1:0), playsinline:1, modestbranding:1, rel:0, iv_load_policy:3, origin:location.origin },
+    playerVars: { autoplay:1, playsinline:1, modestbranding:1, rel:0, iv_load_policy:3, origin:location.origin },
     events: {
       onReady(e){
         e.target.setVolume(config.ytVol);
@@ -3846,7 +3825,7 @@ function deletePage(id){
         }
       }
     } else if(w.type==='notes'){
-      LS.remove('roku_pw_note_'+w.instanceId); LS.remove('roku_pw_note_h_'+w.instanceId); setCardMinimized(w.instanceId,false);
+      LS.remove('roku_pw_note_'+w.instanceId); setCardMinimized(w.instanceId,false);
     } else if(w.type==='todo'){
       LS.remove('roku_pw_todos_'+w.instanceId); setCardMinimized(w.instanceId,false);
     }
@@ -3981,7 +3960,7 @@ function removePageWidget(pageId, instanceId, type){
   if(WIDGET_DEFS[type] && WIDGET_DEFS[type].singleton){
     parkSingletonWidget(type);
   } else {
-    LS.remove('roku_pw_note_'+instanceId); LS.remove('roku_pw_note_h_'+instanceId);
+    LS.remove('roku_pw_note_'+instanceId);
     LS.remove('roku_pw_todos_'+instanceId);
     setCardMinimized(instanceId,false);
   }
@@ -4246,59 +4225,18 @@ function buildSingletonWidgetCard(pageId, w){
   return el;
 }
 
-// ── メモ帳の高さ ──
-// レギュラー(いまの高さ)とワイド(高め)の2つから選ぶか、下の隅のつまみをドラッグして好きな高さにする。
-// 高さはメモ帳ごとに保存する(レギュラーの時は保存しない)。横幅は変わらない(列の幅のまま)。
-const NOTE_H_REGULAR=180, NOTE_H_WIDE=360, NOTE_H_MIN=120;
-const NOTE_H_KEY='roku_pw_note_h_';
-const NOTE_SIZE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg>';
-function noteMaxHeight(){ return Math.max(NOTE_H_WIDE, window.innerHeight-120); }
-function getNoteHeight(id){
-  const v=parseInt(LS.get(NOTE_H_KEY+id),10);
-  return (isFinite(v) && v>=NOTE_H_MIN && v<=4000) ? v : NOTE_H_REGULAR;
-}
-function saveNoteHeight(id,h){ if(h===NOTE_H_REGULAR) LS.remove(NOTE_H_KEY+id); else LS.set(NOTE_H_KEY+id, String(h)); }
-function applyNoteHeight(el,h){
-  const ta=el.querySelector('textarea');
-  if(ta){ ta.style.height=h+'px'; ta.style.minHeight=h+'px'; }
-  const b=el.querySelector('.widget-size-btn');
-  if(b){ b.classList.toggle('active', h===NOTE_H_WIDE); b.title='高さ: '+(h===NOTE_H_WIDE?'ワイド':(h===NOTE_H_REGULAR?'レギュラー':h+'px'))+'(押すと切り替え / 下の隅をドラッグで自由に変更)'; }
-}
 function buildNotesWidget(pageId, w){
   const el=document.createElement('div');
   el.className='panel page-widget-card';
   el.innerHTML=`
     <div class="page-widget-head">
       <span class="label">Notes</span>
-      <button class="widget-size-btn" title="高さを切り替え">${NOTE_SIZE_ICON}</button>
       ${minButtonHtml()}
       <button class="panel-collapse-btn widget-remove-btn" title="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <textarea id="pwNote_${w.instanceId}" placeholder="Focus on..."></textarea>`;
   el.querySelector('.widget-remove-btn').onclick=(e)=>{ e.stopPropagation(); removePageWidget(pageId,w.instanceId,'notes'); };
   el.querySelector('.widget-min-btn').onclick=(e)=>{ e.stopPropagation(); toggleCardMinimized(w.instanceId); };
-  // 高さ: 保存してある高さを反映 / レギュラー⇄ワイドの切り替え / 下の隅のつまみでドラッグ
-  const nid=w.instanceId;
-  applyNoteHeight(el, getNoteHeight(nid));
-  el.querySelector('.widget-size-btn').onclick=(e)=>{
-    e.stopPropagation();
-    const h=getNoteHeight(nid)<NOTE_H_WIDE ? NOTE_H_WIDE : NOTE_H_REGULAR;
-    applyNoteHeight(el,h); saveNoteHeight(nid,h);
-  };
-  const grip=document.createElement('div');
-  grip.className='note-resize-grip';
-  grip.title='ドラッグで高さを変更(ダブルクリックでレギュラーに戻す)';
-  grip.addEventListener('pointerdown',e=>{
-    e.preventDefault(); e.stopPropagation();
-    const ta=el.querySelector('textarea'); if(!ta) return;
-    const startY=e.clientY, startH=ta.offsetHeight; let cur=startH;
-    try{ grip.setPointerCapture(e.pointerId); }catch(err){}
-    const move=ev=>{ cur=Math.max(NOTE_H_MIN, Math.min(noteMaxHeight(), Math.round(startH+ev.clientY-startY))); applyNoteHeight(el,cur); };
-    const up=()=>{ grip.removeEventListener('pointermove',move); grip.removeEventListener('pointerup',up); grip.removeEventListener('pointercancel',up); saveNoteHeight(nid,cur); };
-    grip.addEventListener('pointermove',move); grip.addEventListener('pointerup',up); grip.addEventListener('pointercancel',up);
-  });
-  grip.addEventListener('dblclick',e=>{ e.stopPropagation(); applyNoteHeight(el,NOTE_H_REGULAR); saveNoteHeight(nid,NOTE_H_REGULAR); });
-  el.appendChild(grip);
   attachDragReorder(el, w.instanceId, el.querySelector('.page-widget-head'));
   setTimeout(()=>{
     const ta=document.getElementById('pwNote_'+w.instanceId);
